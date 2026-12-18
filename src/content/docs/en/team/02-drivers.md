@@ -1,37 +1,53 @@
 ---
-title: Drivers
-description: Add and manage drivers with profiles, phone numbers, and commission settings
+title: Operators
+description: Add and manage operators with profiles, commissions, vehicles, and assignment settings
 ---
 
-**Drivers** (operators) are the people or vehicles that fulfill transfer bookings. You add them under **Team > Drivers** so they can be [assigned](/docs/en/bookings/03-assigning-operators) to bookings and, if they have a driver account, see their assignments in the driver app.
+**Operators** are the people or businesses that fulfill transfer bookings. You add them under **Members > Operators** so they can be [assigned](/docs/en/bookings/03-assigning-operators) to bookings. An operator can be linked to a **Member** (an internal driver) or to a **Partner** (an external company). See [Transfer Operators](/docs/en/partners/03-transfer-operators) for partner-specific details.
 
-## Giving a driver a login (Driver role)
+## Giving an operator a login ("Driver" role)
 
-To let a driver log in to the [driver app](/docs/en/drivers/01-overview) (view assignments, mark Picked Up/Completed), invite them as a **Member** with the **Driver** role. In **Team > Members**, click **New Member**, choose **Role: Driver**, enter their **Email** and **Name**, then **Add and Send Invite** or **Add without Invite**. The UI describes the Driver role: *"Drivers can view and operate on their assigned transfers."*
+To let a driver log in to the [driver app](/docs/en/drivers/01-overview) (view assignments, mark Picked Up/Completed), invite them as a **Member** with the **Driver** role. In **Members**, click **New Member**, choose **Role: Driver**, enter their **Email** and **Name**, then **Add and Send Invite** or **Add without Invite**. The UI describes the Driver role: *"Drivers can view and operate on their assigned transfers."*
 
 ![New Member form with Driver role selected — Role, Email, Name; Add and Send Invite, Add without Invite](../../../../assets/screenshots/team-drivers-new-member.png)
 
-## Adding a driver profile
+Then create an Operator under **Members > Operators** and select that member in the **Member** dropdown so their operator profile is linked to their login.
 
-In **Team > Drivers** you create the driver profile (used for assignment) with:
+## Adding an Operator
 
-- **Name** (and optionally photo)
-- **Phone number** (for contact and assignment notifications)
-- **Commission** (e.g. percentage or fixed amount per booking)
+Open **Members > Operators** and click **New Operator**. In the **Member** card, choose either:
 
-Commission is calculated per booking (e.g. a percentage of the transfer total or a fixed amount per job). Once saved, the driver appears in the operator dropdown on [Booking Details](/docs/en/bookings/02-booking-details). You can assign them to transfers and they will receive notifications if configured. Driver availability (when a driver is available for assignments) may be configurable per driver if your plan supports it. Performance tracking (e.g. completed transfers, revenue per driver) may appear in [Reports](/docs/en/reports/01-generating-reports) or on the driver profile depending on your plan.
+- **Member** – Link the operator to a team member (an internal driver).
+- **Partner** – Link the operator to a partner company. See [Transfer Operators](/docs/en/partners/03-transfer-operators).
 
-## Driver accounts (login)
+Use the links in the card if the member or partner is not listed yet.
 
-After creating the driver profile above, use **Team > Members** and add them with the **Driver** role (see [Members](/docs/en/team/01-members)). Link that member to this driver profile so the same person appears in Team > Drivers (for assignment) and in the [driver app](/docs/en/drivers/01-overview) (for status updates).
+Configure the operator:
 
-:::tip
-Link the Member (Driver role) to the driver profile in Team > Drivers so the same person appears in the assignment dropdown and in the driver app.
-:::
+- **Operator must accept or deny assigned transfers** – If enabled, the operator receives a notification for each assigned transfer and must accept or decline it. If disabled, assigning the operator immediately marks the booking as assigned.
+- **Fixed Commission** and **Percent Commission** – The amount paid to the operator for fulfilling a booking. Used to calculate the commission automatically when assigning; it can still be adjusted per booking.
+- **Vehicles** – Optional vehicles (name and plate number) that can be selected when assigning this operator to a booking.
+- **Operator Details** – **Photo**, **Name** (as the customer will see it), **Phone** (visible to customers), and optional legal details (**Full legal name**, **Government ID**, **License number**).
+
+Click **Save**.
+
+The Operators list shows each operator's **Photo**, **Name**, linked **Member** or **Partner**, and **Commission**, with actions to **Edit**, **Impersonate** (for linked members), or **Delete**. An operator cannot be deleted while they have assigned transfers.
+
+## Assigning and acceptance workflow
+
+Operators appear in the **Assign to** dropdown when assigning a booking on [Booking Details](/docs/en/bookings/02-booking-details), grouped under their partner's name (or under **Members** for member operators).
+
+When an operator is assigned to a transfer, an assignment notification email is sent. The email template must be enabled in [Email Templates](/docs/en/communications/01-email-templates).
+
+- **If acceptance is required** – The booking moves to **Assignment Requested**. The notification email includes **Accept Transfer** and **Decline Transfer** links. Accepting moves the booking to **Assigned**; declining marks the assignment as rejected so you can assign someone else.
+- **If acceptance is not required** – The booking moves straight to **Assigned** and the operator receives the assignment details.
+
+Notifications are sent to the linked member's email, or to the partner's **Contact Email** for partner operators.
 
 ## Related pages
 
 - [Members](/docs/en/team/01-members) - Invite users and set roles
-- [Assigning Operators](/docs/en/bookings/03-assigning-operators) - Assign a driver to a booking
+- [Transfer Operators](/docs/en/partners/03-transfer-operators) - Set up partner companies as operators
+- [Assigning Operators](/docs/en/bookings/03-assigning-operators) - Assign an operator to a booking
 - [Driver Experience](/docs/en/drivers/01-overview) - What drivers see when they log in
 - [Permissions](/docs/en/settings/05-permissions) - Hide price or commission from drivers

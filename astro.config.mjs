@@ -124,6 +124,13 @@ export default defineConfig({
             el: "Φόρμα κράτησης",
           },
         },
+        {
+          label: "Resources",
+          autogenerate: { directory: "resources" },
+          translations: {
+            el: "Πηγές",
+          },
+        },
       ],
       social: [
         {

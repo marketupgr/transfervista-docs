@@ -39,6 +39,6 @@ Exact permissions can vary by your plan. You can change a member's role or remov
 
 ## Related pages
 
-- [Drivers](/docs/en/team/02-drivers) - Add and manage driver profiles (used for assignment)
+- [Operators](/docs/en/team/02-drivers) - Add and manage operator profiles, used for assignment
 - [Permissions](/docs/en/settings/05-permissions) - What drivers can see (e.g. price, commission)
 - [Driver Experience Overview](/docs/en/drivers/01-overview)

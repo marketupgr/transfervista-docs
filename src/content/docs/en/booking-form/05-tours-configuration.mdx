@@ -1,0 +1,120 @@
+---
+title: Create and Manage Tours
+description: Create tour listings, set their details and availability, and manage tour bookings.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use the Tours area to create the experiences you offer and keep their details up to date. This guide covers tour setup and day-to-day management; the customer booking and website setup guides are linked below.
+
+<Aside type="note" title="Tours add-on">
+Tours is an optional add-on. Make sure it is enabled in your TransferVista plan. If you do not see **Tours** in the sidebar, check with your account owner.
+</Aside>
+
+## Create your first tour
+
+![Tours list in the TransferVista dashboard](../../../../assets/tours.png)
+
+<Steps>
+
+1. In the Admin dashboard, open **Tours** from the left sidebar, then select **New Tour** in the top-right corner.
+
+2. Add the information customers need to recognize and choose your tour:
+
+   - **Title** — Use a clear name, such as “Lasithi Plateau & Cretan Wine and Olive Oil Experience.”
+   - **Short Description** — Write one or two sentences for the tour listing.
+   - **Category** — Group the tour by location, such as Lasithi, Samaria, or Chania.
+   - **Activity Type** — Choose the type that best fits, such as wine experience, gorge, adventure, archaeological, or visit.
+
+3. Write the **Detailed Description** in the rich text editor. Lead with what makes the experience appealing, then add highlights, stops, practical details, and what is included. Use headings and lists to make it easy to scan.
+
+   ![Tour details form](../../../../assets/tour-details.png)
+
+4. Set the tour’s operating details:
+
+   - **Location** — Enter the tour’s primary location.
+   - **Departure Location** — Add the pickup or meeting place, for example, Heraklion.
+   - **Departure Time** — Set the start time, such as `12:00` for noon.
+   - **Duration** — Enter how long the tour lasts, in hours.
+   - **Capacity** — Set the maximum number of participants. The booking form may show this as “Up to X adult.”
+   - **Availability** — Set the dates and times when you offer the tour, and keep them current when your schedule changes.
+
+5. Add tour photos. You can upload up to **6 images**, with a maximum size of **8 MB per file**. The first image is used as the featured photo, so choose a clear landscape image that represents the experience.
+
+6. Set the **Adult** price and, if you offer one, the **Child** price. These are shown as starting prices per person.
+
+7. Select **Save** in the top-right corner.
+
+</Steps>
+
+<Aside type="tip" title="Make the tour easy to choose">
+Use the short description for a quick summary and the detailed description for the full experience. Mention important stops, inclusions, and practical details so customers know what to expect.
+</Aside>
+
+## Manage tour bookings
+
+To review tour reservations, open **Bookings** in the sidebar and select its **Tours** view. You can review, filter, and sort tour bookings there alongside your other reservations. See [Bookings Overview](/docs/en/bookings/01-overview) for more about the bookings workspace.
+
+## Edit, duplicate, or remove a tour
+
+Open **Tours** and use the options menu (⋮) beside the tour you want to manage. From there, you can edit its details, view its bookings, or duplicate it. To stop offering a tour, choose the available archive or delete action.
+
+## Best practices
+
+<Tabs>
+  <TabItem label="Tour listing">
+    - Put the main experience in the title and short description.
+    - Use real, well-lit photos of the locations and activities; keep the featured image representative of the tour.
+    - In the detailed description, list key stops and clearly state what is included, such as meals, entrance fees, or transportation.
+  </TabItem>
+  <TabItem label="Operations">
+    - Keep departure locations, times, duration, and availability accurate.
+    - Set capacity and adult or child prices to match what you can provide.
+    - Review prices as your costs or season change, and check tour details regularly so customers see current information.
+  </TabItem>
+</Tabs>
+
+## Frequently asked questions
+
+<Tabs>
+  <TabItem label="Tour setup">
+    **How many tours can I create?** The Tours screen does not show a specific limit. Check your plan if you need to confirm any account limits.
+
+    **Can I change a tour after saving it?** Yes. Open the options menu beside the tour and choose the edit action.
+  </TabItem>
+  <TabItem label="Customer experience">
+    **Where can I read about the customer booking steps?** See the [Tour Booking Flow](/docs/en/booking-form/03-tours).
+
+    **How do I show tours on my website?** You can use a tours listing or slider. Follow [Embedding on Your Website](/docs/en/booking-form/07-embedding) for the setup instructions.
+  </TabItem>
+</Tabs>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Tour Booking Flow"
+    description="See how customers browse and submit tour enquiries."
+    href="/docs/en/booking-form/03-tours"
+  />
+  <LinkCard
+    title="Featured Tours & Upsells"
+    description="Promote selected tours to transfer customers."
+    href="/docs/en/booking-form/06-featured-tours"
+  />
+  <LinkCard
+    title="Embedding on Your Website"
+    description="Add the tours listing or slider to your website."
+    href="/docs/en/booking-form/07-embedding"
+  />
+  <LinkCard
+    title="Email Templates"
+    description="Manage messages sent to customers, including tour promotions."
+    href="/docs/en/communications/01-email-templates"
+  />
+  <LinkCard
+    title="Generating Reports"
+    description="Review booking and business performance."
+    href="/docs/en/reports/01-generating-reports"
+  />
+</CardGrid>

@@ -15,13 +15,23 @@ Documentation site for [TransferVista](https://transfervista.com), built with As
 │   │   └── docs/
 │   │       └── en/        # English docs (one folder per sidebar section)
 │   └── content.config.ts
-├── astro.config.mjs
+├── astro.config.mjs      # Starlight config, sidebar sections, and redirects
 ├── package.json
-├── PLAN.md                # Master plan: sections, pages, content requirements
 └── tsconfig.json
 ```
 
-Content lives in `src/content/docs/en/`. Each section (e.g. `getting-started`, `bookings`) is a folder; pages use numeric prefixes for order (`01-overview.mdx`, `02-quick-start.md`). Use `.mdx` when you need Starlight components (e.g. `Card`, `LinkButton`); otherwise `.md` is fine.
+Content lives in `src/content/docs/en/`. Each section is a folder and pages use numeric prefixes for order (e.g. `start-here/01-introduction.mdx`, `services/05-price-lists.mdx`). Pages are `.mdx` so they can use Starlight components (`Aside`, `Steps`, `Tabs`, `Card`, etc.).
+
+The English docs are organized around user goals, not the app menu:
+
+- `start-here` — Introduction, Quick Start, Dashboard, Key Concepts, Business Settings, Troubleshooting, AI Assistants (MCP)
+- `services` — Vehicles, Extras, Pricing Areas, Service Areas, Price Lists, Pricing Rules, Availability Rules
+- `bookings` — Overview, Booking Details, Calendar, Status Workflow, Assigning Operators, Payments, Vouchers, Booking Settings
+- `booking-form` — Booking form and tours setup, branding, customer flows, embedding
+- `team` — Members, Operators, Permissions, Driver App, Partners
+- `communications` — Email templates, Email history, Integrations
+- `reports` — Reports and invoices
+- `api` — JSON API overview, Base API, and Organization API
 
 Screenshots go in `src/assets/` (e.g. `screenshots/`); static media like videos go in `public/` (e.g. `public/screencasts/`).
 
@@ -39,13 +49,13 @@ Run from the project root:
 
 ## Improving the docs
 
-1. **Use [PLAN.md](PLAN.md) as your source of truth.** It lists sections, pages, file paths, and content requirements (checklists per page). Pick a page or section and tick off requirements as you complete them.
+1. **Edit in the right place.** English docs are under `src/content/docs/en/`. Pick the section that matches the user's goal and keep related concepts together. Add `title` and `description` in each file's frontmatter.
 
-2. **Edit in the right place.** English docs are under `src/content/docs/en/`. Match the section and numeric-prefix filenames from PLAN (e.g. Introduction is `getting-started/01-introduction.mdx`). Add `title` and `description` in each file's frontmatter.
+2. **Follow the page pattern.** Start with a plain-language intro, use numbered `Steps` for procedures, add relevant screenshots/callouts/examples, and finish with links to related pages. The audience is not very technical.
 
-3. **Follow content guidelines.** See the end of PLAN.md: clear language, step-by-step instructions, screenshots where helpful, cross-links to related pages.
+3. **Preview and build.** Run `npm run dev` while editing (docs are at `http://localhost:4321/docs`). Before committing, run `npm run build` to catch build errors.
 
-4. **Preview and build.** Run `npm run dev` while editing. Before committing, run `npm run build` (and optionally `npm run preview`) to catch build errors.
+4. **Redirects.** When moving a page, add the old path to `redirects` in `astro.config.mjs` so bookmarks and external links keep working.
 
 5. **Deploy.** Push to `main`; GitHub Actions builds and deploys to GitHub Pages. No manual deploy step.
 

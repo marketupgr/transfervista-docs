@@ -1,0 +1,111 @@
+---
+title: Email Templates
+description: Choose and edit the emails TransferVista sends to customers, managers, and drivers.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+TransferVista can send automatic emails as bookings are accepted, assigned, picked up, completed, or cancelled. Use this page to see who can be notified, manage templates, and understand the automated emails that can encourage customers to book again.
+
+Automated upsell emails include return-transfer reminders, pickup reminders, and featured-tour recommendations.
+
+## Who can receive email notifications
+
+The messages sent depend on which templates you enable. Customer, manager, and driver notifications are managed separately.
+
+<Tabs>
+  <TabItem label="Customers">
+
+| Template | When it is sent |
+|---|---|
+| **Accepted Booking** | When your team accepts a booking. |
+| **Assigned Booking** | When a driver or vehicle is assigned to the booking. |
+| **Cancelled Booking** | When the booking is cancelled. |
+| **Completed Booking** | When the transfer is completed. |
+| **Pickup reminder** | An automated reminder about the customer's upcoming pickup. |
+| **Return Transfer Reminder** | An automated reminder encouraging the customer to book a return transfer. |
+| **Transfer Booking: Tour Upsell** | Promotes your featured tours to a customer after their transfer is accepted, scheduled according to the template's lead time before pickup. |
+
+  </TabItem>
+  <TabItem label="Staff (Managers)">
+
+| Template | When it is sent |
+|---|---|
+| **Accepted Booking** | When a booking is accepted. |
+| **Cancelled Booking** | When a booking is cancelled. |
+| **Completed Booking** | When a transfer is completed. |
+| **Customer Picked Up** | When the customer has been picked up. |
+
+  </TabItem>
+  <TabItem label="Drivers">
+
+| Template | When it is sent |
+|---|---|
+| **Assigned Booking** | When a new booking is assigned to the driver. |
+
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Featured tour email">
+The tour upsell email promotes tours you have marked as featured. The featured-tours add-on must be enabled. See [Featured Tours & Upsells](/docs/en/booking-form/06-featured-tours) for setup details.
+</Aside>
+
+## Enable or edit a template
+
+<Steps>
+
+1. In the Admin dashboard, open **Emails** from the left sidebar, then select **Templates**.
+2. Find the email you want to manage and turn its toggle on or off.
+3. Select **Edit** beside a template to change its content.
+4. Update the wording and available branding or formatting to suit your business.
+5. Save your changes.
+
+</Steps>
+
+You can choose which customer, manager, or driver notifications are active by enabling the templates for those recipients. For the tour upsell email, you can also set how many hours before pickup it should be sent. For example, a lead time of 24 hours schedules it one day before pickup; if pickup is sooner than the lead time, the email is skipped.
+
+<Aside type="tip" title="Check what was sent">
+To review sent emails, recipients, delivery status, or a message preview, visit [Email History](/docs/en/communications/02-email-history).
+</Aside>
+
+## How automatic emails help your business
+
+- **Keep customers informed** with timely updates about their booking.
+- **Reduce follow-up work** by sending routine messages automatically.
+- **Help your team stay coordinated** with notifications for managers and drivers.
+- **Create more sales opportunities** by reminding customers about return transfers and promoting featured tours.
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Email History"
+    description="Review sent messages, recipients, delivery status, and email previews."
+    href="/docs/en/communications/02-email-history"
+  />
+  <LinkCard
+    title="Featured Tours & Upsells"
+    description="Choose which tours appear in the transfer booking upsell email."
+    href="/docs/en/booking-form/06-featured-tours"
+  />
+  <LinkCard
+    title="Status Workflow"
+    description="Understand booking statuses and when booking updates happen."
+    href="/docs/en/bookings/04-status-workflow"
+  />
+  <LinkCard
+    title="Assigning Operators"
+    description="Assign drivers or partner operators to bookings."
+    href="/docs/en/bookings/05-assigning-operators"
+  />
+  <LinkCard
+    title="Managing Bookings (Driver App)"
+    description="See how drivers update pickup and completion statuses."
+    href="/docs/en/team/06-driver-managing-bookings"
+  />
+  <LinkCard
+    title="Payments"
+    description="Review payment methods, deposits, and balances."
+    href="/docs/en/bookings/06-payments"
+  />
+</CardGrid>

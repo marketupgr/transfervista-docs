@@ -1,0 +1,207 @@
+---
+title: Key Concepts & Glossary
+description: A plain-language guide to TransferVista areas, people, bookings, payments, and tours.
+---
+
+import { Aside, Badge, Card, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+New to TransferVista? Use this page as a reference to understand the main terms, how they fit together, and where to learn more about setting them up.
+
+## Pricing Areas vs. Service Areas
+
+These two map features solve different problems: **Service Areas** decide where customers can book, while **Pricing Areas** help set prices for particular locations and offer location shortcuts on your form.
+
+| Concept | What it controls | Typical use |
+|---------|------------------|-------------|
+| **Service Areas** (also called **Availability Zones**) | Where pickups and drop-offs are allowed | Broad operating zones, such as a city and its airport |
+| **Pricing Areas** (also called **Areas**) | How selected locations are used in route pricing and booking-form shortcuts | Specific airports, ports, hotels, or districts |
+
+### Service Area types
+
+- **Full Service** allows trips that start, end, or stay within the same zone.
+- **Cross Zone Only** requires a trip to start in one zone and end in another. It can prevent short trips entirely within a zone, such as rides between locations inside an airport.
+
+### Example: Athens airport and city
+
+Suppose your company serves Athens. You could draw a **Full Service** zone around Greater Athens and a **Cross Zone Only** zone around Athens International Airport. Customers can then book between the airport and the city, but not a trip entirely within the airport zone. Addresses outside your Service Areas are not available for booking.
+
+Next, create Pricing Areas for Athens Airport, Piraeus Port, and Athens City Center. Add them to a [Price List](/docs/en/services/05-price-lists) to set, for example, a **€45** airport-to-city rate. You can also show the airport as a location customers can select instead of typing its address.
+
+<Aside type="tip" title="Rule of thumb">
+Set up [Service Areas](/docs/en/services/04-service-areas) to define where you accept bookings. Add [Pricing Areas](/docs/en/services/03-pricing-areas) when you need location-based prices or quick-pick locations. For operating hours and closed dates, see [Availability Rules](/docs/en/services/07-availability-rules).
+</Aside>
+
+## Team roles, operators, and partners
+
+These terms describe different things: **team roles** control access, **operators** are assigned to carry out a booking, and **partners** are outside businesses you work with.
+
+| Concept | Who or what it is | What it is used for |
+|---------|-------------------|---------------------|
+| **Team member** | Someone in your company with a TransferVista login | Access to the admin panel or driver app, depending on their role |
+| **Operator** | An assignment profile for an internal driver or an outside operator | Assigning a person or company to carry out a transfer |
+| **Partner** | An outside business, such as a hotel, travel agent, or transport company | Sending bookings to you, fulfilling rides you assign, or both |
+
+<Tabs>
+  <TabItem label="Team member roles">
+    When you add a team member, their role determines what they can access:
+
+    | Role | Typical access |
+    |------|----------------|
+    | **Owner** | Full account access, including settings, billing, bookings, team, and services. The account creator is the owner. |
+    | **Manager** | Manages bookings, team members, and settings. |
+    | **Staff** | Handles day-to-day bookings without access to change settings. |
+    | **Driver** | Uses the driver app to view assigned transfers and update their status; does not use the admin panel. |
+
+    Learn more about [Team Members & Roles](/docs/en/team/01-members) and [Permissions](/docs/en/team/03-permissions).
+  </TabItem>
+  <TabItem label="Drivers and operators">
+    An in-house driver may need both a **Driver** team login and an **Operator** profile. The login gives them access to the driver app; the operator profile lets you assign bookings to them. Link the profile to the team member when you set it up.
+
+    Operator profiles can also hold details used for assignments, such as contact information, vehicles, commission, and whether the operator must accept a booking. An outside transport company can be set up as a partner and linked to an operator profile.
+
+    See [Drivers & Operators](/docs/en/team/02-operators), the [Driver App Overview](/docs/en/team/04-driver-app-overview), and [Assigning Operators](/docs/en/bookings/05-assigning-operators).
+  </TabItem>
+</Tabs>
+
+### Booking partners vs. transfer operator partners
+
+A partner can have one or both of these roles:
+
+<CardGrid>
+  <Card title="Booking partner" icon="external">
+    A hotel, resort, or travel agent that sends you customer bookings through its own booking link. The partner's commission is added on top of your base price.
+
+    [Learn about Booking Partners →](/docs/en/team/08-booking-partners)
+  </Card>
+  <Card title="Transfer operator partner" icon="random">
+    An outside transport company that you assign to carry out bookings, for example when you need extra vehicles or coverage. You pay the operator for the work according to your arrangement.
+
+    [Learn about Transfer Operator Partners →](/docs/en/team/09-transfer-operator-partners)
+  </Card>
+</CardGrid>
+
+| Feature | Booking partner | Transfer operator partner |
+|---------|-----------------|---------------------------|
+| **Direction of work** | Sends bookings to you | Takes bookings from you to fulfill |
+| **How they work with you** | Uses a unique booking link; you can also invite partner users | Is linked to an operator profile for assignments |
+| **Commission** | Added to your base price; for example, 10% on €100 makes the customer price €110 | Paid by you for completing the transfer, based on your arrangement and operator settings |
+
+<Aside type="note" title="One company, two roles">
+A single company can be both a booking partner and a transfer operator partner. For example, a local transport company might refer some customers to you and also cover trips you assign to them. See [Partners Overview](/docs/en/team/07-partners-overview).
+</Aside>
+
+## Transfers vs. tours
+
+A **transfer** is a point-to-point ride. A **tour** is a packaged excursion with set departure details. Tours are an optional add-on.
+
+<Badge text="Optional add-on" variant="note" />
+
+| Feature | Transfers | Tours |
+|---------|-----------|-----------------------------------------------|
+| **Best for** | Airport pickups, port drops, and rides between addresses | Sightseeing, wine tours, and other excursions |
+| **Route and schedule** | Customer chooses valid pickup and drop-off addresses, date, and time | You set a departure location, time, itinerary, and duration |
+| **Capacity** | Customer selects a [vehicle](/docs/en/services/01-vehicles) that fits their passengers and luggage | You set participant capacity, including adult and child places |
+| **Pricing** | Set per-kilometer, flat, or area-to-area prices using [Price Lists](/docs/en/services/05-price-lists); [Extras](/docs/en/services/02-extras) can be offered | Set per-person adult and child prices |
+| **How customers browse** | Transfer booking form | Tours listing or slider on your website |
+| **Booking record** | Appears in Bookings with a transfer reference, such as `TRF-001` | Appears in Bookings with a tour reference, such as `TOU-001` |
+
+Learn more about the [Transfer Booking Flow](/docs/en/booking-form/02-transfers), [Tours Configuration](/docs/en/booking-form/05-tours-configuration), and [Tour Booking Flow](/docs/en/booking-form/03-tours).
+
+## Booking statuses at a glance
+
+A booking moves through a sequence from payment and confirmation to the end of the ride. Depending on your payment and assignment settings, some steps happen automatically and others need an action from you, your staff, or the operator.
+
+**Pending Payment** → **Accepted** → *(Assignment Requested)* → **Assigned** → **Picked Up** → **Completed**
+
+A booking can be **Cancelled** instead of continuing to completion.
+
+![Booking status progress bar showing Accepted and Assigned completed, with Picked Up and Completed pending](../../../../assets/screenshots/status-workflow.png)
+
+| Status | What it means | How it gets there |
+|--------|---------------|-------------------|
+| **Pending Payment** | Waiting for the customer to make the required online payment or deposit | Created when online payment or a deposit is required at checkout |
+| **Accepted** | Confirmed and ready for an operator assignment | Created directly for pay-on-arrival bookings, or reached after successful online payment |
+| **Assignment Requested** | An operator who must confirm has been assigned but has not responded yet | The assigned operator has an accept-or-decline requirement |
+| **Assigned** | An operator is confirmed for the job | Assigned directly when no confirmation is required, or after the operator accepts the request |
+| **Picked Up** | The passenger is in the vehicle and the transfer is underway | Marked by a driver in the app or by staff in [Booking Details](/docs/en/bookings/02-booking-details) |
+| **Completed** | The transfer is finished | Marked by the driver or staff after pickup |
+| **Cancelled** | The booking will not take place | Cancelled by staff or an administrator |
+
+<Aside type="caution" title="Statuses follow an order">
+Some actions are only available at the right stage. For example, a booking must be accepted before you can assign an operator, and it must be picked up before it can be completed. See [Status Workflow](/docs/en/bookings/04-status-workflow) and [Assigning Operators](/docs/en/bookings/05-assigning-operators).
+</Aside>
+
+## Payment methods
+
+You can enable payment options in [Booking Settings](/docs/en/bookings/08-booking-settings). When more than one customer payment option is enabled, customers can choose at checkout. Online payments and deposits use Stripe.
+
+| Payment method | How it works | Example for a €100 transfer |
+|----------------|--------------|-----------------------------|
+| **Pay on Arrival** | The customer pays the driver when they meet. No online payment is collected at booking. | €0 online; €100 on arrival |
+| **Online Payment** | The customer pays the full amount online at checkout. | €100 online; €0 on arrival |
+| **Pay on Arrival with Deposit** | The customer pays a percentage online, then pays the remainder on arrival. | With a 20% deposit: €20 online; €80 on arrival |
+| **Paid by partner** | For eligible partner bookings, the partner is responsible for payment and settles with you directly. | Amount depends on your arrangement with the partner |
+
+<Aside type="tip" title="Why take a deposit?">
+A deposit can reduce no-shows while allowing customers to pay the rest in person. For details about payment setup and handling payments, see [Payments](/docs/en/bookings/06-payments) and [Booking Settings](/docs/en/bookings/08-booking-settings).
+</Aside>
+
+## Public booking form vs. partner booking link
+
+Your public form is for direct customers. A partner booking link identifies bookings from a particular booking partner and can apply that partner's pricing and booking rules.
+
+| Feature | Public booking form | Partner booking link |
+|---------|---------------------|----------------------|
+| **Who uses it** | Customers booking directly through your website or main booking page | A booking partner, such as a hotel front desk, or guests using its QR code |
+| **Pricing** | Your standard prices | Your prices plus the partner's commission |
+| **Tracking** | Recorded as a direct booking | Associated with the booking partner |
+| **Setup** | Customize and add it to your website | Set up from the booking partner's profile |
+
+For example, you could offer a direct airport transfer for **€50** and give Grand Hotel a booking link with a **10%** commission. A guest booking through the hotel's link would be charged **€55**, and the booking would be associated with Grand Hotel.
+
+See [Booking Form Overview](/docs/en/booking-form/01-overview), [Embedding on Your Website](/docs/en/booking-form/07-embedding), and [Booking Partners](/docs/en/team/08-booking-partners).
+
+## Quick glossary
+
+| Term | Plain-language meaning | Learn more |
+|------|------------------------|------------|
+| **Availability Rules** | Operating hours, closed dates, and rules about how far ahead customers can book. | [Availability Rules](/docs/en/services/07-availability-rules) |
+| **Availability Zone / Service Area** | A map boundary that determines where pickups and drop-offs are allowed. | [Service Areas](/docs/en/services/04-service-areas) |
+| **Booking Form** | The online form customers use to get prices and book transfers or tours. | [Booking Form Overview](/docs/en/booking-form/01-overview) |
+| **Booking Partner** | An outside business that sends bookings through its own link. | [Booking Partners](/docs/en/team/08-booking-partners) |
+| **Driver App** | The app drivers use to view assigned transfers and update their status. | [Driver App Overview](/docs/en/team/04-driver-app-overview) |
+| **Extras** | Optional items or services customers can add to a booking, such as a child seat. | [Extras](/docs/en/services/02-extras) |
+| **Operator** | An internal driver or outside company set up to receive transfer assignments. | [Drivers & Operators](/docs/en/team/02-operators) |
+| **Partner** | An outside business that sends bookings to you, fulfills bookings for you, or both. | [Partners Overview](/docs/en/team/07-partners-overview) |
+| **Pricing Area / Area** | A specific map location used for pricing rules or as a booking-form shortcut. | [Pricing Areas](/docs/en/services/03-pricing-areas) |
+| **Price List** | The rates and rules used to calculate transfer prices. | [Price Lists](/docs/en/services/05-price-lists) |
+| **Team Member** | Someone in your organization with an account role such as Owner, Manager, Staff, or Driver. | [Team Members & Roles](/docs/en/team/01-members) |
+| **Tour** | A packaged excursion with set departure details, capacity, and per-person pricing. | [Tours Configuration](/docs/en/booking-form/05-tours-configuration) |
+| **Transfer Operator Partner** | An outside transport company you assign to carry out transfers. | [Transfer Operator Partners](/docs/en/team/09-transfer-operator-partners) |
+| **Vehicle** | A vehicle category with passenger and luggage limits, such as a sedan or minivan. | [Vehicles](/docs/en/services/01-vehicles) |
+| **Voucher** | A shareable or printable document with booking details and optional terms. | [Vouchers](/docs/en/bookings/07-vouchers) |
+
+## Related setup pages
+
+<CardGrid>
+  <LinkCard
+    title="Quick Start"
+    description="Set up the essentials and prepare to accept your first booking."
+    href="/docs/en/start-here/02-quick-start"
+  />
+  <LinkCard
+    title="Service Areas"
+    description="Choose where customers can book pickups and drop-offs."
+    href="/docs/en/services/04-service-areas"
+  />
+  <LinkCard
+    title="Team Members & Roles"
+    description="Invite people and choose the access they need."
+    href="/docs/en/team/01-members"
+  />
+  <LinkCard
+    title="Booking Settings"
+    description="Choose the payment and booking options available to customers."
+    href="/docs/en/bookings/08-booking-settings"
+  />
+</CardGrid>

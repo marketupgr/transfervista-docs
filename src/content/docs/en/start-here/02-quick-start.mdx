@@ -1,0 +1,125 @@
+---
+title: Quick Start
+description: Set up a vehicle, service area, and price, then test your booking form.
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Follow these four steps to prepare your transfer service and make a test booking. You’ll add a vehicle, define where you operate, set a basic price, and check the customer booking form.
+
+## Step 1: Add a vehicle
+
+<Steps>
+
+1. Open **Vehicles** in your dashboard and choose **New Vehicle**.
+
+   ![Navigation to Vehicles page](../../../../assets/screenshots/quick-start/vehicles.png)
+
+2. Enter a name and the passenger and luggage capacity. For example, a Standard Sedan might carry 4 passengers and 2 bags. Add a vehicle image if you have one.
+
+   ![New vehicle form](../../../../assets/screenshots/quick-start/new-vehicle.png)
+
+3. Click **Save**.
+
+</Steps>
+
+See [Vehicles](/docs/en/services/01-vehicles) for more about setting up your fleet.
+
+## Step 2: Set your service area
+
+Service areas (also called availability zones) define where you offer transfers. The booking form only accepts pickup and destination locations covered by your service areas.
+
+<Aside type="tip" title="Start with the area you know">
+For example, if you serve Athens, include the airport, city hotels, and the destinations you regularly cover. Check the boundary on the map before saving.
+</Aside>
+
+<Steps>
+
+1. Open the zones area in your dashboard.
+
+   ![Navigation to Availability Zones page](../../../../assets/screenshots/quick-start/zones.png)
+
+2. Search the map for your service area, such as “Athens, Greece”.
+
+3. Choose **Draw Zone**, select **Full Service**, and draw around the places you serve. Close the shape by clicking near its first point.
+
+4. Give the zone a name, such as “Athens Area”, and click **Save**.
+
+</Steps>
+
+For zone types and setup details, see [Service Areas](/docs/en/services/04-service-areas).
+
+## Step 3: Add a basic price
+
+Create a price list entry for your vehicle. A per-kilometer rate is a straightforward way to start.
+
+<Steps>
+
+1. Open **Price Lists** in your dashboard.
+
+   ![Price Lists page](../../../../assets/screenshots/quick-start/price-list.png)
+
+2. Choose **New Entries**, then **Add Prices by KM**.
+
+   ![New price rules option](../../../../assets/screenshots/quick-start/new-price-rules.png)
+
+3. Fill in the entry:
+   - **Group**: A name for the price group, such as “Standard”.
+   - **Vehicle**: Select the vehicle you added.
+   - **Time**: Use `00:00` to `23:59` for a rate that applies all day.
+   - **Rate per KM**: Enter your rate, such as `€1.50`.
+   - **Flat Rate**: Add an amount on top of the distance price if needed.
+
+   ![Price entry form](../../../../assets/screenshots/quick-start/price-list-form.png)
+
+4. Click **Save**.
+</Steps>
+
+<Aside type="note" title="Check your example fare">
+A 36 km route at €1.50 per km comes to €54. If you also set a €10 flat rate, the total is €64. Your actual price depends on the values in your price entry.
+</Aside>
+
+For more options, see [Price Lists](/docs/en/services/05-price-lists) and [Pricing Areas](/docs/en/services/03-pricing-areas).
+
+## Step 4: Test the booking form
+
+Check that a customer can find a route and see a price before sharing the form with customers.
+
+<Steps>
+
+1. Open the customer booking form using the **Booking Form** button at the top-right of your dashboard.
+
+   ![Booking Form Homepage](../../../../assets/screenshots/quick-start/booking-quote-form.png)
+
+2. Enter a pickup location, such as “Athens Airport”, and select a suggestion. Enter a destination, such as “Syntagma Square, Athens”.
+
+3. Choose a pickup date and time, check the passenger and luggage counts, then continue.
+
+4. Enter test customer details and continue through the form to confirm that it displays a booking confirmation.
+
+   ![Booking Form](../../../../assets/screenshots/quick-start/booking-form.png)
+
+</Steps>
+
+<Aside type="note" title="Something not working?">
+If no addresses appear or the fare is unexpected, check the [Troubleshooting & FAQ](/docs/en/start-here/06-troubleshooting).
+</Aside>
+
+## What’s next?
+
+Choose what you’d like to set up next:
+
+<CardGrid>
+  <Card title="Refine your service">
+    [Business Settings](/docs/en/start-here/05-business-settings) · [Availability Rules & Dates](/docs/en/services/07-availability-rules) · [Pricing Areas](/docs/en/services/03-pricing-areas)
+  </Card>
+  <Card title="Improve the customer experience">
+    [Email Templates](/docs/en/communications/01-email-templates) · [Extras](/docs/en/services/02-extras) · [Booking Form Overview](/docs/en/booking-form/01-overview)
+  </Card>
+  <Card title="Manage bookings">
+    [Bookings Overview](/docs/en/bookings/01-overview) · [Assigning Operators](/docs/en/bookings/05-assigning-operators) · [Status Workflow](/docs/en/bookings/04-status-workflow)
+  </Card>
+  <Card title="Bring in your team">
+    [Team Members & Roles](/docs/en/team/01-members) · [Permissions](/docs/en/team/03-permissions) · [Driver App Overview](/docs/en/team/04-driver-app-overview)
+  </Card>
+</CardGrid>

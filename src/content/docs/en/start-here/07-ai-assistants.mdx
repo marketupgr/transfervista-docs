@@ -1,0 +1,150 @@
+---
+title: AI Assistants (MCP)
+description: Connect ChatGPT, Claude, or Gemini to TransferVista to view and manage bookings, pricing, and more.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+TransferVista includes an MCP connection that lets AI chat assistants like **ChatGPT**, **Claude**, and **Gemini** work with your TransferVista account. Ask your assistant to look up bookings, assign drivers, create quotes or transfers, and manage pricing—all without switching between tools.
+
+The connection details are the same for every assistant:
+
+- **MCP server URL:** `https://reserve-transfer.com/mcp`
+- **Authentication:** **OAuth**. When prompted, sign in to TransferVista, choose the organization the assistant can access, and select **Authorize**.
+
+Setup takes just a few steps, and no technical setup is required. Choose your assistant below to get started.
+
+## Connect ChatGPT
+
+<Steps>
+
+1. Open ChatGPT and select **Plugins** in the sidebar.
+
+2. Select **Add** in the top-right corner, then **Add custom MCP server**.
+
+   ![ChatGPT screen for adding a custom MCP server](../../../../assets/screenshots/mcp/chatgpt-add-new-mcp.png)
+
+3. Fill in the form:
+   - Enter a **Name**, such as `TransferVista Transfer Bookings MCP`.
+   - Enter an optional **Description**, such as `Tool to view/manage bookings and the business platform for TransferVista`.
+   - Leave **Connection** on **Server URL** and enter `https://reserve-transfer.com/mcp`.
+   - Set **Authentication** to **OAuth**. Leave the Advanced OAuth settings as they are.
+   - Tick the acknowledgement checkbox, then continue and add the server.
+
+   ![ChatGPT custom MCP server form](../../../../assets/screenshots/mcp/chatgpt-mcp-form.png)
+
+4. On the **Authorize ChatGPT** page, choose the organization ChatGPT should access and select **Authorize**.
+
+   ![Choose an organization and authorize ChatGPT](../../../../assets/screenshots/mcp/chatgpt-authorize.png)
+
+5. Once connected, you can ask ChatGPT questions about your bookings right away.
+
+</Steps>
+
+## Connect Claude
+
+<Steps>
+
+1. Open Claude and select **Plugins** in the sidebar.
+
+2. Select **Add** in the top-right corner, then **Add custom connector**.
+
+   ![Claude screen for adding a custom connector](../../../../assets/screenshots/mcp/claude-add-new-mcp.png)
+
+3. Enter `https://reserve-transfer.com/mcp` as the **Server URL**. Review the custom connector warning and select **Continue**.
+
+   ![Claude custom connector server URL form](../../../../assets/screenshots/mcp/claude-mcp-form.png)
+
+4. Enter a **Name**, such as `TransferVista MCP`. The **Sign-in method** should show **OAuth (Detected)** and **OAuth client** should show **Claude's OAuth client (CIMD)**; leave these defaults as they are. Do not add extra headers. Select **Add**.
+
+   ![Claude connector name and OAuth defaults](../../../../assets/screenshots/mcp/claude-mcp-form-2.png)
+
+5. On the **Authorize Claude** page, choose the organization Claude should access and select **Authorize**.
+
+   ![Choose an organization and authorize Claude](../../../../assets/screenshots/mcp/claude-authorize.png)
+
+</Steps>
+
+## Connect Gemini
+
+<Steps>
+
+1. Open Gemini, select **More** in the sidebar, then select **Developer Mode**.
+
+   ![Open Developer Mode in Gemini](../../../../assets/screenshots/mcp/gemini-add-new-mcp.png)
+
+2. In the **Choose an app** dialog, select **Create new**.
+
+   ![Choose Create new in Gemini](../../../../assets/screenshots/mcp/gemini-add-new-mcp-2.png)
+
+3. In **Connect to an MCP server**, enter `https://reserve-transfer.com/mcp` as the **MCP server URL** and select **Next**. If Gemini says “This MCP server is already connected,” it is already set up.
+
+   ![Enter the TransferVista MCP server URL in Gemini](../../../../assets/screenshots/mcp/gemini-mcp-form.png)
+
+4. Follow any remaining sign-in and authorization prompts. Choose the organization Gemini should access and select **Authorize** when prompted.
+
+</Steps>
+
+## What you can ask your assistant to do
+
+Your assistant can help with everyday booking and pricing tasks, including:
+
+<CardGrid>
+  <Card title="Bookings and transfers">
+    Look up bookings and their details, create transfers and quotes, create a transfer from a quote, update bookings, and assign an operator or driver.
+  </Card>
+  <Card title="Operators, vehicles, and extras">
+    List operators, see operator locations, and list vehicles and extras.
+  </Card>
+  <Card title="Pricing areas">
+    List, create, update, and delete pricing areas.
+  </Card>
+  <Card title="Price lists and adjustments">
+    List, create, update, and delete price entries. List, create, and update price adjustments, such as night or seasonal surcharges and discounts.
+  </Card>
+</CardGrid>
+
+Try asking:
+
+- “Show me my bookings for tomorrow.”
+- “Which transfers this week still need a driver?”
+- “Show the details for booking TRF-349 and assign it to [operator].”
+- “Give me a quote for 2 passengers from Athens Airport to Syntagma Square tomorrow at 10:00.”
+- “Create that transfer from the quote.”
+- “List my vehicles and available extras.”
+- “Create a 10% night price adjustment from 23:00 to 07:00.”
+- “Add a €45 flat price from Athens Airport to Athens City Center for a Sedan.”
+
+<Aside type="tip" title="You stay in control">
+Your assistant can access only the organization you choose during authorization. Review the details before confirming any changes it suggests or makes.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Integrations"
+    href="/docs/en/communications/03-integrations"
+    description="Connect TransferVista with other services."
+  />
+  <LinkCard
+    title="Bookings Overview"
+    href="/docs/en/bookings/01-overview"
+    description="Learn how to find and manage bookings."
+  />
+  <LinkCard
+    title="Assigning Operators"
+    href="/docs/en/bookings/05-assigning-operators"
+    description="Assign an operator or driver to a booking."
+  />
+  <LinkCard
+    title="Price Lists"
+    href="/docs/en/services/05-price-lists"
+    description="Manage your transfer prices."
+  />
+  <LinkCard
+    title="Pricing Areas"
+    href="/docs/en/services/03-pricing-areas"
+    description="Set up the areas used for your pricing."
+  />
+</CardGrid>

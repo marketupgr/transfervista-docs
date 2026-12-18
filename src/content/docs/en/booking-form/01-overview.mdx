@@ -1,0 +1,84 @@
+---
+title: Booking Form Overview
+description: Learn how customers use your booking form and which settings control what they see.
+---
+
+import { Aside, Card, CardGrid, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Your booking form is the customer-facing page where people can explore your transfer or tour options and make a booking. It brings together your brand, supported languages, availability, prices, extras, and payment options.
+
+![Customer booking form with transfer and tour choices and a language selector](../../../../assets/screenshots/booking-form-home.png)
+
+## What customers can book
+
+Customers can switch between **Book a Transfer** and **Book a Tour** on the form. The steps and options depend on the type of booking:
+
+<Tabs>
+  <TabItem label="Book a Transfer">
+    Customers choose their journey details and see the transfer options available for their selection. The form uses your availability and prices to show what they can book.
+
+    Follow the [transfer booking flow](/docs/en/booking-form/02-transfers) for a closer look at the customer journey.
+  </TabItem>
+  <TabItem label="Book a Tour">
+    Customers can switch to **Book a Tour** to browse the tour booking experience. What they see depends on the tours you have configured.
+
+    Learn more about the [tour booking flow](/docs/en/booking-form/03-tours).
+  </TabItem>
+</Tabs>
+
+## What appears on the form
+
+The form reflects the information and options you have set up in TransferVista:
+
+| Customers see | Controlled by |
+|---|---|
+| Your logo, colors, and visual identity | [Branding](/docs/en/booking-form/04-branding) |
+| The default language and a selector for supported languages | [Business Settings](/docs/en/start-here/05-business-settings) |
+| Service availability for their selection | Your [Service Areas](/docs/en/services/04-service-areas) and availability rules |
+| The prices available for their booking | Your [Price Lists](/docs/en/services/05-price-lists) |
+| Any extras you offer | Extras configured in your settings |
+| The payment options you offer | Your booking settings; see [Payments](/docs/en/bookings/06-payments) |
+
+<Aside type="tip" title="Check your setup">
+  For example, if you offer an Athens Airport transfer for €45 and accept a 20% deposit, make sure the relevant service, price, and payment option are configured. The form uses those settings to show customers the options available to them.
+</Aside>
+
+## Open and preview your booking form
+
+<Steps>
+
+1. In your dashboard, select **Booking Form** in the top-right corner.
+2. Note your form address. It follows this pattern: `https://your-subdomain.reserve-transfer.com`. Your business subdomain replaces `your-subdomain`.
+3. Check both **Book a Transfer** and **Book a Tour**, and use the language selector to preview the supported languages.
+4. Review the options shown against your service areas, prices, extras, and payment settings. If you want the form to appear on your own website, follow [Embedding on Your Website](/docs/en/booking-form/07-embedding).
+
+</Steps>
+
+## Related pages
+
+<CardGrid>
+  <Card title="Transfer booking flow" href="/docs/en/booking-form/02-transfers">
+    See what customers do when booking a transfer.
+  </Card>
+  <Card title="Tour booking flow" href="/docs/en/booking-form/03-tours">
+    Learn about the customer experience for tours.
+  </Card>
+  <Card title="Branding" href="/docs/en/booking-form/04-branding">
+    Customize the form's logo and colors.
+  </Card>
+  <Card title="Embed your form" href="/docs/en/booking-form/07-embedding">
+    Add the booking form to your website.
+  </Card>
+  <Card title="Business Settings" href="/docs/en/start-here/05-business-settings">
+    Review your business details and default language.
+  </Card>
+  <Card title="Service Areas" href="/docs/en/services/04-service-areas">
+    Set where you offer services.
+  </Card>
+  <Card title="Price Lists" href="/docs/en/services/05-price-lists">
+    Manage the prices used by the form.
+  </Card>
+  <Card title="Payments" href="/docs/en/bookings/06-payments">
+    Review payment methods and deposits.
+  </Card>
+</CardGrid>

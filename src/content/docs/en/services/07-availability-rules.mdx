@@ -1,0 +1,67 @@
+---
+title: Availability Rules & Dates
+description: Set operating times, closed hours, and dates when bookings are unavailable.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use availability rules, closed hours, and date exceptions to control **when customers can book**. In the admin panel, go to **Business > Availability > Availability**.
+
+![Availability settings showing Closed Hours, Availability Rules, and Exceptions](../../../../assets/screenshots/availability.png)
+
+<Tabs>
+  <TabItem label="Rules">
+    **Availability Rules** set the days, times, and advance notice for bookings. Rules are applied from top to bottom.
+
+    Each rule has these fields:
+
+    | Field | What it controls | Example |
+    | --- | --- | --- |
+    | **Day of week** | The days the rule applies, Monday–Sunday | Saturday and Sunday |
+    | **Month** | The months the rule applies, January–December | June through August |
+    | **Time range** | Start and end time for the rule | 00:00–23:59 |
+    | **In advance** | Minimum notice before pickup | 1 hour |
+    | **Description** | Optional label to help identify the rule | “Weekend hours” |
+
+    Use **Add Rule** to create a rule. You can edit or delete rules later. Rules can help you set weekend-only hours or a seasonal schedule; use **Exceptions** to block particular dates.
+
+    <Aside type="tip" title="Example">
+      If you operate only on weekends in summer, create a rule for Saturday and Sunday in June–August and set its time range and minimum notice.
+    </Aside>
+  </TabItem>
+
+  <TabItem label="Closed Hours">
+    Closed hours restrict bookings made during the selected time window. A booking made while you are closed is allowed only when its pickup time is at or after the **Pickup cutoff**.
+
+    Set:
+
+    - **Closed from** and **Closed until**: the hours when the restriction applies.
+    - **Pickup cutoff**: the earliest pickup time allowed for bookings made during closed hours.
+
+    <Aside type="note" title="Example: overnight closure">
+      Set **Closed from** to 22:00, **Closed until** to 06:00, and the **Pickup cutoff** to 08:00. Someone booking at 23:00 can choose a pickup at 08:00 or later; a pickup before 08:00 is not allowed.
+    </Aside>
+
+    Turn closed hours on or off with the **Enable** checkbox, then click **Save**.
+  </TabItem>
+
+  <TabItem label="Exceptions">
+    Use **Exceptions** to mark specific dates or date ranges when bookings are unavailable, such as holidays or days when your company is not operating.
+
+    1. Select **New Exception**.
+    2. Enter a **Description**, such as “Christmas.”
+    3. Choose the **Start** and **End** dates.
+    4. Check the **Booking closed?** column to confirm the exception’s booking status.
+
+    <Aside type="tip" title="Example: Christmas">
+      To stop bookings over Christmas, add an exception named “Christmas” with a start date of December 25 and an end date of December 26. You can edit or remove exceptions from the table.
+    </Aside>
+  </TabItem>
+</Tabs>
+
+## Related pages
+
+- [Service Areas](/docs/en/services/04-service-areas) — Define where your service operates.
+- [Pricing Areas](/docs/en/services/03-pricing-areas) — Set up areas used for pricing.
+- [Booking Form Overview](/docs/en/booking-form/01-overview) — See how customers make a booking.
+- [Key Concepts & Glossary](/docs/en/start-here/04-key-concepts) — Review common terms used in TransferVista.

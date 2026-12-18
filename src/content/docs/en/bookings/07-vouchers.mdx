@@ -1,0 +1,110 @@
+---
+title: Vouchers
+description: Generate booking vouchers and choose which trip, business, and agreement details they show.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use this page to generate a voucher for a booking and choose what appears on it. Vouchers contain booking details and can be printed or shared with the assigned driver.
+
+![A sample transfer voucher showing booking details, company information, terms, and signature](../../../../assets/screenshots/voucher.png)
+
+## Generate a voucher
+
+<Steps>
+
+1. In the sidebar, open **Bookings**.
+
+2. Select a booking to open its [Booking Details](/docs/en/bookings/02-booking-details).
+
+3. Click **Voucher**. TransferVista creates the voucher using your saved settings. You can change the **Starting Point** for this voucher before generating it.
+
+</Steps>
+
+Assigned drivers can also open **Voucher** from their assignment screen.
+
+<Aside type="tip" title="Example: a different pickup point">
+If your saved Starting Point is your company base, but a particular booking starts at Athens Airport, change the Starting Point when generating that booking's voucher. This changes the point shown on that voucher without changing your saved default.
+</Aside>
+
+## Configure what appears on vouchers
+
+Voucher display options and text are configured in **Settings** > **Forms & Documents** > **Transfer Voucher**.
+
+<Steps>
+
+1. In the sidebar, open **Settings**, then **Forms & Documents**.
+
+2. Select the **Transfer Voucher** tab.
+
+3. Update the display options, Starting Point, Minimum Lease Duration, Business Information, agreement and consent text, or Signature Image.
+
+4. Click **Save** in the top right to apply your changes.
+
+</Steps>
+
+### Voucher options
+
+<Tabs>
+<TabItem label="Display options">
+
+| Option | What it does |
+|---|---|
+| **Show Payment Method** | Shows how the customer will pay. |
+| **Show Booking Price** | Shows the transfer's total price on the voucher. Turning this off hides the price on the voucher document. |
+
+</TabItem>
+<TabItem label="Trip and business details">
+
+| Option | What it does |
+|---|---|
+| **Starting Point** | Sets your company's base or starting location. You can override it when generating an individual voucher. |
+| **Minimum Lease Duration** | Sets the shortest time, in minutes, for which a transfer can be leased. |
+| **Business Information** | Adds text at the top of the voucher, such as your company name, address, registration number, and contact details. |
+
+</TabItem>
+<TabItem label="Agreement and signature">
+
+| Option | What it does |
+|---|---|
+| **Agreement Terms Text (English)** | Adds your terms and conditions in English. Terms can cover liability, cancellations, and service conditions. |
+| **Agreement Terms Text (Localized)** | Adds your translated terms. This version appears alongside or instead of the English version based on customer preference. |
+| **Consent Text (English)** | Adds a statement customers agree to when signing the voucher, such as consent to data processing or acknowledgment of terms. |
+| **Consent Text (Localized)** | Adds the translated consent statement. |
+| **Signature Image** | Adds your company's signature or stamp. Drag and drop an image or click to browse; the maximum file size is 8 MB. |
+
+</TabItem>
+</Tabs>
+
+<Aside type="note" title="Business name and driver access">
+Your main **Business Name** is set in [Business Settings](/docs/en/start-here/05-business-settings) and appears across booking confirmations, vouchers, and customer communications. Hiding the price on a voucher does not control whether drivers can see the total in their assignment view; manage that separately in [Permissions](/docs/en/team/03-permissions).
+</Aside>
+
+<Aside type="danger" title="Legal notice">
+Vouchers may serve as legal agreements between your company and your customers. TransferVista is not responsible for ensuring that your vouchers comply with local requirements. Check the validity of your voucher content and generated documents.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Bookings Overview"
+    description="Learn how to find and manage your bookings."
+    href="/docs/en/bookings/01-overview"
+  />
+  <LinkCard
+    title="Booking Details"
+    description="Review an individual booking and generate its voucher."
+    href="/docs/en/bookings/02-booking-details"
+  />
+  <LinkCard
+    title="Business Settings"
+    description="Set the business name and contact details used across TransferVista."
+    href="/docs/en/start-here/05-business-settings"
+  />
+  <LinkCard
+    title="Permissions"
+    description="Manage what drivers can see in their assignments."
+    href="/docs/en/team/03-permissions"
+  />
+</CardGrid>

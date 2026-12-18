@@ -1,0 +1,87 @@
+---
+title: Featured Tours & Tour Upsell Email
+description: Promote selected tours to transfer customers with a scheduled follow-up email.
+---
+
+import { Aside, Badge, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Mark tours as featured to promote them to customers who have booked a transfer. You can then enable an email that recommends those tours before the customer's pickup.
+
+**Featured Tours & Tour Upsell** <Badge text="Add-on" variant="tip" />
+
+<Aside type="note" title="Add-on">
+This feature is an add-on. If you don't see the featured-tour or email controls described here, ask your TransferVista account contact whether the add-on is enabled.
+</Aside>
+
+## Set up featured tours
+
+<Tabs>
+  <TabItem label="Mark tours as featured">
+    <Steps>
+    1. In the Admin dashboard, open **Tours** from the left sidebar.
+    2. Find the tour you want to promote in the tours list.
+    3. Select the star in the **Featured** column.
+    4. Repeat for each tour you want to include.
+    </Steps>
+
+    An outlined star means the tour is not featured. A highlighted star means it is featured and can appear in the upsell email. Select the highlighted star again to stop featuring a tour.
+
+    ![Tours list showing the Featured stars](../../../../assets/featured-tours.png)
+  </TabItem>
+  <TabItem label="Enable and configure the email">
+    <Steps>
+    1. In the left sidebar, open **Emails**, then **Templates**.
+    2. Find **Transfer Booking: Tour Upsell** and turn on its toggle.
+    3. Select **Edit** beside the template to open its settings.
+    4. Set the **Lead Time (in hours)** to choose when the email should be sent before pickup. For example, enter `24` to send it 24 hours before pickup.
+    5. Customize the email content, then save the template.
+    </Steps>
+
+    If the pickup is sooner than the lead time you set, the email is skipped.
+
+    ![Transfer Booking: Tour Upsell email template](../../../../assets/featured-tours-email.png)
+
+    ### Customize the email content
+
+    The email can include a greeting, an introduction to your recommendations, featured tour cards, and a closing message with your company details. Tour cards show the tour title, excerpt, price, and a **Book Now** link.
+
+    To edit text in the preview, double-click the field you want to change, then save the template.
+
+    ![Tour upsell email settings, including lead time and editable content](../../../../assets/featured-tours-email-settings.png)
+  </TabItem>
+</Tabs>
+
+## How the upsell email works
+
+After a transfer booking is accepted, TransferVista schedules the upsell email based on the lead time you set. For example, with a lead time of 24 hours, a customer with pickup at 3:00 p.m. on Friday is scheduled to receive the email at 3:00 p.m. on Thursday.
+
+The email recommends the tours currently marked as featured. If the customer's pickup is sooner than the configured lead time, the email is not sent. If no tours are featured, there are no tour recommendations to promote.
+
+<Aside type="tip" title="Keep recommendations current">
+Review your featured tours whenever your tour availability or promotions change. Only tours marked as featured are included in the recommendations.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Tours Configuration"
+    description="Create and manage the tours you offer."
+    href="/docs/en/booking-form/05-tours-configuration"
+  />
+  <LinkCard
+    title="Tour Booking Flow"
+    description="See how customers browse and book tours on your booking form."
+    href="/docs/en/booking-form/03-tours"
+  />
+  <LinkCard
+    title="Email Templates"
+    description="Manage the messages sent to customers."
+    href="/docs/en/communications/01-email-templates"
+  />
+  <LinkCard
+    title="Bookings Overview"
+    description="Review and manage incoming transfer and tour bookings."
+    href="/docs/en/bookings/01-overview"
+  />
+</CardGrid>

@@ -1,0 +1,81 @@
+---
+title: Viewing Assignments (Driver App)
+description: Find your assigned transfers and tours, review booking details, and open the route for navigation.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+The **Assignments** area on the driver app dashboard shows the transfers and tours assigned to you. Open an assignment to check the booking, contact the customer, review the route, and navigate to the pickup or drop-off.
+
+See the [Driver App Overview](/docs/en/team/04-driver-app-overview) for an introduction to the app.
+
+## Find an assignment
+
+Assignments are grouped by type and time:
+
+<Tabs>
+  <TabItem label="Transfers">
+    **Transfers** contains your current and upcoming transfer assignments for today and future dates.
+  </TabItem>
+  <TabItem label="Tours">
+    **Tours** contains your current tour assignments, when you have any.
+  </TabItem>
+  <TabItem label="Previous Assignments">
+    **Previous Assignments** contains completed transfers from the past.
+  </TabItem>
+</Tabs>
+
+![Driver assignments list showing booking references, status, customer, pickup location, and pickup time](../../../../assets/screenshots/assignments.png)
+
+Each transfer in **Transfers** or **Previous Assignments** shows a quick summary:
+
+- Booking reference, such as **TRF53**, and its status, such as **Assigned** or **Completed**
+- Customer name
+- Pickup location
+- Pickup date and time
+- Flight or ferry details, when provided for an airport or port pickup
+
+Select or tap an assignment to open its details.
+
+## Review assignment details
+
+![Driver assignment details showing customer contact, flight information, pickup and drop-off, Navigate buttons, and payment](../../../../assets/screenshots/viewing-assignments.png)
+
+The detail view includes the booking reference and status, along with the information you need for the trip:
+
+| Information | What you can check |
+| --- | --- |
+| Customer contact | Customer name, email, and phone number |
+| Passenger and vehicle details | Passenger and luggage counts, assigned vehicle, and any extras |
+| Route | Pickup date and time, pickup and drop-off locations, and estimated duration |
+| Flight details | Flight or ferry information when it was provided |
+| Customer notes | Special instructions, or **No notes provided** if there are none |
+| Price and commission | What is visible depends on your account permissions |
+
+<Aside type="tip" title="Check notes before pickup">
+Read the customer notes and confirm the pickup details before you set off. The customer may have included useful instructions.
+</Aside>
+
+### Open the route in Google Maps
+
+Use the **Navigate** button beside the pickup or drop-off location to open the route in Google Maps. You can then start turn-by-turn navigation.
+
+<Steps>
+
+1. Open the assignment from the dashboard.
+2. Check the pickup and drop-off locations and the pickup time.
+3. Tap **Navigate** beside the location you are heading to.
+4. In Google Maps, start navigation and follow the route.
+
+</Steps>
+
+Depending on your [Permissions](/docs/en/team/03-permissions), the detail view may also show the payment method and amount, booking price, or your commission. If you cannot see price or commission information, ask your manager whether your permissions allow it.
+
+You can open the **Voucher** from the assignment details. To update a booking to **Picked Up** or **Completed**, see [Managing Bookings in the Driver App](/docs/en/team/06-driver-managing-bookings).
+
+## Related pages
+
+- [Managing Bookings in the Driver App](/docs/en/team/06-driver-managing-bookings)
+- [Drivers & Operators](/docs/en/team/02-operators)
+- [Assigning Operators](/docs/en/bookings/05-assigning-operators)
+- [Permissions](/docs/en/team/03-permissions)

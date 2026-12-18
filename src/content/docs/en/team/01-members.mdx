@@ -1,0 +1,81 @@
+---
+title: Team Members & Roles
+description: Add team members, understand their roles, and change or remove their access.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use **Team > Members** to add people to your TransferVista account, choose what type of access they have, and manage existing members.
+
+## Add a team member
+
+The **New Member** form asks for a role, email address, and name. The **Role** dropdown offers **Manager**, **Staff**, and **Driver**.
+
+![New Member form showing Role, Email, Name, and the two add options](../../../../assets/screenshots/team-members-new-member.png)
+
+<Steps>
+1. In the sidebar, open **Team > Members**, then select **New Member**.
+2. Choose **Manager**, **Staff**, or **Driver** from **Role**.
+3. Enter the person's **Email** and **Name**.
+4. Choose how to add them:
+</Steps>
+
+<Tabs>
+  <TabItem label="Send an invite">
+    Select **Add and Send Invite** to email an invitation. The new member can sign in using the link in that email.
+  </TabItem>
+  <TabItem label="No email invite">
+    Select **Add without Invite** to add the member without sending an email invitation.
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Owner is not added from this form">
+  The **Owner** is the account owner. You cannot add an Owner through **New Member**; the form offers Manager, Staff, and Driver.
+</Aside>
+
+## Roles at a glance
+
+| Role | Typical access |
+|---|---|
+| **Owner** | Full access to settings, billing, all bookings, team, and catalog. The account owner; not added through **New Member**. |
+| **Manager** | Can manage members and settings. |
+| **Staff** | Can manage bookings but cannot change settings. |
+| **Driver** | Uses the driver app to view and operate on assigned transfers; does not use the admin panel. |
+
+<Aside type="tip" title="Driver access">
+  What a driver can see, such as prices or commission, depends on your [Permissions](/docs/en/team/03-permissions) settings.
+</Aside>
+
+## Change a role or remove access
+
+You can change a member's role or remove their access at any time from the member list.
+
+<Steps>
+1. Open **Team > Members**.
+2. Find the member whose access you want to update.
+3. Use the controls in the member list to change their role or remove their access.
+</Steps>
+
+<Aside type="note">
+  The access available to each role can vary by plan.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Drivers & Operators"
+    description="Manage operator profiles used for assigning transfers."
+    href="/docs/en/team/02-operators"
+  />
+  <LinkCard
+    title="Permissions"
+    description="Control what drivers can see, including prices and commission."
+    href="/docs/en/team/03-permissions"
+  />
+  <LinkCard
+    title="Driver App Overview"
+    description="See how drivers use the app to view and manage assigned transfers."
+    href="/docs/en/team/04-driver-app-overview"
+  />
+</CardGrid>

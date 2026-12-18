@@ -1,0 +1,90 @@
+---
+title: Financial Reports (Finance)
+description: Review completed bookings, revenue, deposits, and member performance for a selected pickup-date range.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Open **Finance** to review your business results for a date range. The report brings together booking totals, revenue and deposits, charts, and performance for your operators and booking partners.
+
+![Finance report with date range controls, booking metrics, charts, and member performance](../../../../assets/screenshots/financial-reports.png)
+
+## What the report includes
+
+<CardGrid>
+  <Card title="Booking and payment totals">
+    See **Total Bookings**, **Revenue**, and **Deposits** for the selected period.
+  </Card>
+  <Card title="Booking charts">
+    Review the distribution of bookings by vehicle and by customer origin.
+  </Card>
+  <Card title="Member performance">
+    Switch between **Operators** and **Booking Partners** to review performance and financial amounts.
+  </Card>
+</CardGrid>
+
+## Choose a date range
+
+The report uses each booking's **pickup date**, not the date the booking was created. It includes only bookings in **Completed** status.
+
+<Aside type="caution" title="Check the report period and status">
+  A booking created in one month for a pickup in the next month belongs to the pickup month. It will only be included once its status is **Completed**. See the [status workflow](/docs/en/bookings/04-status-workflow) for details.
+</Aside>
+
+<Steps>
+
+1. Open **Finance**.
+2. Set the **From** and **To** dates for the period you want to review. The page also shows **This month** and previous/next month controls.
+3. Check that the selected period matches the pickup dates you want to report on.
+
+</Steps>
+
+## Read the results
+
+The summary cards show:
+
+| Metric | What it shows |
+|---|---|
+| **Total Bookings** | Number of completed bookings in the selected pickup-date range. |
+| **Revenue** | Total revenue made from bookings in the range. |
+| **Deposits** | Total deposits received, including online or prepaid deposits. |
+
+Below the cards, the charts show the distribution of bookings by vehicle and customer origins.
+
+### Compare operators and booking partners
+
+In **Performance by Member**, choose a tab:
+
+<Tabs>
+  <TabItem label="Operators">
+    Review performance for operators, including completed bookings, total revenue, average value, amount collected, and commission or fees.
+  </TabItem>
+  <TabItem label="Booking Partners">
+    Review the corresponding performance and financial amounts for booking partners.
+  </TabItem>
+</Tabs>
+
+Use the [Assigning Operators](/docs/en/bookings/05-assigning-operators) guide if you need to check how operator assignments and commissions are recorded. For partner details, see [Booking Partners](/docs/en/team/08-booking-partners) and [Transfer Operator Partners](/docs/en/team/09-transfer-operator-partners).
+
+## Example: monthly report for drivers
+
+To review driver performance for May, set the date range to **May 1–31** and open the **Operators** tab. Compare each operator's completed bookings, revenue, amount collected, and commission or fees. A booking created on May 28 for a June 2 pickup is counted in June—not May—and only after it is marked **Completed**.
+
+If you're checking what customers have paid or what remains to collect, review the booking's payment details as well. See [Payments](/docs/en/bookings/06-payments).
+
+## Settings and invoices
+
+Use **Settings** on the Finance page to access report settings. The available settings may depend on your account.
+
+When you are ready to create an invoice for an operator or booking partner, use the [Invoices](/docs/en/reports/02-invoices) page. The report helps you review the figures; invoice creation is covered separately.
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Invoices" href="/docs/en/reports/02-invoices" />
+  <LinkCard title="Assigning Operators" href="/docs/en/bookings/05-assigning-operators" />
+  <LinkCard title="Booking Partners" href="/docs/en/team/08-booking-partners" />
+  <LinkCard title="Transfer Operator Partners" href="/docs/en/team/09-transfer-operator-partners" />
+  <LinkCard title="Status Workflow" href="/docs/en/bookings/04-status-workflow" />
+  <LinkCard title="Payments" href="/docs/en/bookings/06-payments" />
+</CardGrid>

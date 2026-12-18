@@ -1,0 +1,93 @@
+---
+title: Tour Booking Flow
+description: Learn how customers browse tours, choose a tour, and complete a tour booking.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+This guide follows a customer from your tour list to confirmation, and explains what your team can expect afterward. The documented tour form is a booking flow that includes payment—not a quote-only enquiry form.
+
+## What customers see
+
+You can show your tours as a filterable listing or a carousel on your website. In a listing, customers can sort tours and filter by location, activity, and category.
+
+<Tabs>
+  <TabItem label="Tour listing">
+    Customers can browse the full catalogue, sort tours, and filter by location, activity, and category.
+  </TabItem>
+  <TabItem label="Tour carousel">
+    A carousel lets customers move through tour cards. It can suit a homepage or another small promotional area.
+  </TabItem>
+</Tabs>
+
+Each tour card shows a photo, title, short description, departure location and time, duration, capacity, adult and child pricing when applicable, and a **Book Now** button.
+
+![A tour listing with photos, filters, departure details, prices, and Book Now buttons](../../../../assets/carousel-of-tours-booking-form.png)
+
+Selecting a tour opens its details: customers can see the tour photo, description and highlights, departure information, and starting price. The price and date are subject to availability and may change.
+
+![A selected tour with its description, highlights, date selector, guest counts, and starting price](../../../../assets/tour-booking-form.png)
+
+## Follow the customer journey
+
+<Steps>
+
+1. **Browse the tours.** The customer scans the cards, compares the photos and summaries, and can use the listing filters to narrow the choices.
+
+2. **Choose a tour.** They open a tour to read its full description and highlights, check details such as departure location and time, then select **Book Now**.
+
+3. **Choose a date and group size.** On the tour page, they choose a date and use the plus and minus controls to set the number of adults and children. The displayed price updates; the form notes that the date and price are subject to availability and may change. They select **Continue**.
+
+4. **Enter customer details and complete the booking.** The next stage is **Details**, where the customer enters their information. The documented flow then continues to **Payment**.
+
+5. **Receive confirmation.** After completing the payment step, the customer receives a confirmation, according to the documented flow.
+
+</Steps>
+
+<Aside type="note" title="Booking, not an enquiry-only request">
+The tour form shown in the reference has three stages—**Select a Tour**, **Details**, and **Payment**. It does not describe submitting a question or quote request without payment. If you need customers to enquire without booking, don’t describe this flow as providing that option.
+</Aside>
+
+### A quick example
+
+Katerina is looking at the Lasithi Plateau tour. Its card shows a starting price of **€30 per adult** and **€20 per child**, plus the departure details. She opens it, chooses a date, and sets the group size to two adults and one child. She sees the availability note, continues to enter her details, and completes the payment step. The example prices are starting rates, not a promise of the final price for every date.
+
+## What to prepare in your tour listing
+
+Customers rely on the details you add to each tour. Use a clear title and short summary, then describe the experience and list its highlights. Add photos that show the actual locations or activities. The first uploaded image is used as the featured tour photo; you can add up to six images.
+
+The tour setup also includes departure location and time, duration, capacity, and adult and child prices where applicable. Keep these details and the description accurate so customers can compare tours and know what to expect.
+
+![The tour list in the TransferVista admin panel](../../../../assets/tours.png)
+
+![Tour settings with the title, descriptions, image gallery, category, activity, and location](../../../../assets/tour-details.png)
+
+## Confirmation, follow-up, and email
+
+The documented flow says customers receive confirmation after payment. It does not say whether that confirmation is shown on screen, sent by email, or both, and it does not describe a separate automatic email for a tour enquiry. Your team can view tour bookings in **Bookings**, alongside transfer bookings.
+
+Email notifications are managed separately in **Emails → Templates**. The email-template guide describes configurable customer notifications, including an accepted-booking email sent when your team accepts a booking. Check your enabled templates and test the customer journey before promising a particular email or follow-up timing.
+
+<Aside type="tip" title="Featured-tour emails are a separate feature">
+Featured tours can be included in the **Transfer Booking: Tour Upsell** email. This is sent to customers after their transfer booking is accepted, according to the template’s lead time—not as a confirmation of their tour booking. See [Featured Tours & Upsells](/docs/en/booking-form/06-featured-tours).
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Booking Form Overview" href="/docs/en/booking-form/01-overview">
+    Learn about the customer-facing booking form.
+  </LinkCard>
+  <LinkCard title="Tours Configuration" href="/docs/en/booking-form/05-tours-configuration">
+    Create tours and set their descriptions, photos, and prices.
+  </LinkCard>
+  <LinkCard title="Featured Tours & Upsells" href="/docs/en/booking-form/06-featured-tours">
+    Promote selected tours in transfer-customer emails.
+  </LinkCard>
+  <LinkCard title="Email Templates" href="/docs/en/communications/01-email-templates">
+    Review and manage customer email notifications.
+  </LinkCard>
+  <LinkCard title="Embedding on Your Website" href="/docs/en/booking-form/07-embedding">
+    Add a tour listing or carousel to your site.
+  </LinkCard>
+</CardGrid>

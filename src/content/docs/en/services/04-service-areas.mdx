@@ -1,0 +1,57 @@
+---
+title: Service Areas (Availability Zones)
+description: Set the locations where customers can pick up and drop off for your services.
+sidebar:
+    badge:
+        text: Required Setup
+        variant: caution
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Service Areas, called **Availability Zones** in TransferVista, define where your transfer services can operate. They control which pickup and drop-off locations customers can select on your [booking form](/docs/en/booking-form/01-overview).
+
+Availability Zones control **where a route can go**. They are separate from [Pricing Areas](/docs/en/services/03-pricing-areas), which organize locations for pricing.
+
+![Availability Zones — draw service zones and view their types on the map](../../../../assets/screenshots/availability-zones.png)
+
+## Choose a zone type
+
+When you create a zone, choose the type that matches how you serve that area.
+
+<Tabs>
+  <TabItem label="Full Service">
+    Routes can start, end, or stay entirely within this zone. Use this for an area where you offer local trips, such as hotel-to-hotel transfers within Athens.
+  </TabItem>
+  <TabItem label="Cross Zone Only">
+    A route must cross from this zone into another zone. Pickup and drop-off cannot both be inside this same zone. This is useful for an airport zone when airport transfers must connect with another area.
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Athens example">
+Create an **Athens City** zone as **Full Service** and an **Athens Airport** zone as **Cross Zone Only**. A trip from Athens Airport to an Athens City hotel crosses zones. A trip with both pickup and drop-off inside the Athens Airport zone does not meet the Cross Zone Only rule.
+</Aside>
+
+## Create a service area
+
+<Steps>
+1. In the sidebar, go to **Business > Availability**, then open the **Zones** tab.
+2. Select **Draw Zone** and draw the boundary on the map.
+3. Give the zone a name and choose **Full Service** or **Cross Zone Only**.
+4. Save the zone, then repeat these steps for each area you serve.
+</Steps>
+
+## Edit or remove a service area
+
+On the **Zones** tab, select the zone you want to change. You can adjust its boundary on the map, update its name or type, or delete it if you no longer serve that area.
+
+<Aside type="caution" title="Check your coverage">
+If a customer chooses a pickup or drop-off location outside your service zones, the booking form validates the location and blocks an unavailable request. Review your zone boundaries whenever your coverage changes.
+</Aside>
+
+## Related pages
+
+- [Pricing Areas](/docs/en/services/03-pricing-areas) — organize locations used for pricing.
+- [Availability Rules & Dates](/docs/en/services/07-availability-rules) — set when bookings are allowed.
+- [Booking Form Overview](/docs/en/booking-form/01-overview) — see how customers choose locations.
+- [Key Concepts & Glossary](/docs/en/start-here/04-key-concepts) — understand the terms used in TransferVista.

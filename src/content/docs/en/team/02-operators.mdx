@@ -1,0 +1,94 @@
+---
+title: Drivers & Operators
+description: Create operator profiles, link drivers or partners, and manage assignment settings.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Operators are the drivers or companies who fulfill your transfer bookings. Each operator profile is linked to either a **Member** (someone on your team) or a **Partner** (an external company). Create profiles under **Members > Operators**, then assign them to bookings.
+
+## Give an internal driver a login
+
+Use the **Driver** role when a team member needs to log in to the driver app and work with their assigned transfers.
+
+![New Member form with the Driver role selected](../../../../assets/screenshots/team-drivers-new-member.png)
+
+<Steps>
+
+1. In **Members**, click **New Member**.
+2. Set **Role** to **Driver**, then enter the driver's **Email** and **Name**.
+3. Choose **Add and Send Invite** to email an invitation, or **Add without Invite** if you do not want to send one yet.
+
+</Steps>
+
+Creating a Driver member gives them an account; you must also create an operator profile and link it to that member before assigning them to bookings. See [Members and roles](/docs/en/team/01-members), [Permissions](/docs/en/team/03-permissions), and the [Driver App Overview](/docs/en/team/04-driver-app-overview).
+
+## Create an operator
+
+![New Operator form with member or partner linking, assignment options, vehicles, and operator details](../../../../assets/screenshots/transfer-operators-new-operator.png)
+
+<Steps>
+
+1. Go to **Members > Operators** and click **New Operator**.
+2. Link the profile to a **Member** or a **Partner**:
+
+   <Tabs>
+     <TabItem label="Member">
+       Choose the team member who will fulfill the bookings. If they need a login, first add them as a Member with the **Driver** role. The form provides a link to add a member if they are not listed.
+     </TabItem>
+     <TabItem label="Partner">
+       Choose the partner company that will fulfill the bookings. The form provides a link to create a partner if needed. For partner-specific setup, see [Transfer Operator Partners](/docs/en/team/09-transfer-operator-partners).
+     </TabItem>
+   </Tabs>
+
+3. Set the assignment, commission, vehicle, and operator details described below.
+4. Click **Save**.
+
+</Steps>
+
+![Operator details form with name, email, phone, photo, legal information, and vehicles](../../../../assets/add-driver.png)
+
+### Operator options
+
+| Option | How it works |
+| --- | --- |
+| **Operator must accept or deny assigned transfers** | When enabled, the operator receives a notification for each assigned transfer and must accept or decline it. When disabled, the booking is marked **Assigned** as soon as you assign the operator. |
+| **Fixed Commission** / **Percent Commission** | Set the commission paid to the operator. TransferVista calculates it when you assign the operator; you can adjust it for an individual booking. |
+| **Vehicles** | Add vehicles by name and plate number. You can select one when assigning the operator to a booking. |
+| **Photo** | Add a profile photo for the operator. |
+| **Name** | The name customers will see. |
+| **Phone** | The phone number customers can use to contact the operator. |
+| **Legal details** | Optionally enter the **Full legal name**, **Government ID**, and **License number**. |
+
+The Operators list shows each profile's photo, name, linked Member or Partner, and commission. Use **Edit** to change a profile, **Impersonate** to view the app as a linked member, or **Delete** to remove it. You cannot delete an operator while they have assigned transfers.
+
+## Assignment and acceptance
+
+Operators are available in the **Assign to** list on [Booking Details](/docs/en/bookings/02-booking-details). Partner operators are grouped under their partner's name; member operators appear under **Members**. For the assignment steps, see [Assigning Operators](/docs/en/bookings/05-assigning-operators).
+
+When you assign an operator, TransferVista sends an assignment notification email. The relevant template must be enabled in [Email Templates](/docs/en/communications/01-email-templates). The email goes to the linked member's email address or, for a partner operator, the partner's **Contact Email**.
+
+<Tabs>
+  <TabItem label="Acceptance required">
+    The booking moves to **Assignment Requested**. The email includes **Accept Transfer** and **Decline Transfer** links. When the operator accepts, the booking moves to **Assigned**. If they decline, the assignment is marked rejected so you can choose someone else.
+  </TabItem>
+  <TabItem label="No acceptance required">
+    The booking moves straight to **Assigned**, and the operator receives the assignment details.
+  </TabItem>
+</Tabs>
+
+<Aside type="tip" title="Example: set a commission">
+  For an Athens Airport booking totaling **€150**, a **20%** commission works out to **€30**. A fixed commission of **€45** would be €45 for that booking. Review the suggested commission when assigning; you can adjust it for that booking.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Members and roles" href="/docs/en/team/01-members" />
+  <LinkCard title="Assigning Operators" href="/docs/en/bookings/05-assigning-operators" />
+  <LinkCard title="Transfer Operator Partners" href="/docs/en/team/09-transfer-operator-partners" />
+  <LinkCard title="Permissions" href="/docs/en/team/03-permissions" />
+  <LinkCard title="Driver App Overview" href="/docs/en/team/04-driver-app-overview" />
+  <LinkCard title="Booking Details" href="/docs/en/bookings/02-booking-details" />
+  <LinkCard title="Email Templates" href="/docs/en/communications/01-email-templates" />
+</CardGrid>

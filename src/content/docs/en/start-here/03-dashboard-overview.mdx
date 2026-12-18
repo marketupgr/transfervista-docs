@@ -1,0 +1,99 @@
+---
+title: Dashboard Overview
+description: Learn how to read your business metrics, find key areas, and check driver assignments from the Dashboard.
+---
+
+import { Aside, CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
+
+The **Dashboard** gives you a quick view of your business activity and shortcuts to common areas. Use it to check how bookings and revenue are changing, then open an area such as **Bookings** to take action. Drivers and operators with a login use the Dashboard to see their own assignments.
+
+![TransferVista Dashboard showing navigation cards, performance metrics, date comparisons, and the revenue chart](../../../../assets/screenshots/dashboard.png)
+
+## Find your way around
+
+The cards near the top of the Dashboard are quick links:
+
+| Card | Opens |
+|---|---|
+| **Bookings** | Transfers and tours to review or manage. |
+| **Customers** | Customer records. |
+| **Settings** | Your business configuration. |
+| **Catalog** | Vehicles, areas, and pricing. |
+| **Billing** | Subscription and payment information. |
+
+Select **Bookings** when you need to search reservations, check their status, or work with transfers and tours. See [Bookings Overview](/docs/en/bookings/01-overview) for help using that workspace.
+
+## Read the Performance section
+
+Performance summarizes activity for the selected date range. The screenshot shows **Month to date (Jan 1–20, 2026)** compared with **Previous month (Dec 1–20, 2025)**.
+
+| Metric | What it tells you |
+|---|---|
+| **Bookings** | The number of bookings in the selected period. |
+| **Revenue** | The revenue total for the selected period, shown in your business currency. |
+| **New Customers** | How many customers are new to your business during the selected period. |
+
+### Change the dates and compare
+
+Use **Date range** to choose the period you want to review. Use **Compared to** to choose the period shown alongside it. The percentage under each metric shows whether that measure went up or down compared with the selected comparison period.
+
+For example, in the screenshot, **Bookings** is 7 and is up **133%** versus the comparison period. This helps you spot changes without calculating the difference yourself. Make sure the periods you compare cover a useful, similar amount of time.
+
+### Understand the revenue chart
+
+The chart breaks revenue down by date so you can see which days contributed to the total and compare the selected period with the comparison period. In the screenshot, blue bars show the **current period** and green bars show the **previous period**. Use it to spot busier or quieter days; open a booking for its details rather than treating the chart as a booking list.
+
+<Aside type="tip" title="Use the same time window">
+  To make a fair comparison, compare matching date ranges—for example, the first 20 days of this month with the first 20 days of last month.
+</Aside>
+
+## Check the Assignments panel
+
+Drivers and operators who have a driver login use the **Assignments** panel to find the work assigned to them. Assignments are grouped so they can quickly find upcoming work or look back at completed transfers:
+
+| Section | What appears there |
+|---|---|
+| **Transfers** | Current and upcoming transfers assigned to the driver. |
+| **Tours** | Current tour assignments, when applicable. |
+| **Previous Assignments** | Completed transfers kept for reference. |
+
+![Assignments panel showing transfer references, status, customer, pickup location, and pickup time](../../../../assets/screenshots/assignments.png)
+
+Select or tap an assignment to open its details. Drivers can review trip information and, when available to them, use **Navigate** for directions. They can update the transfer status to **Picked Up** when they collect the customer and **Completed** when the journey ends.
+
+## One Dashboard, different views
+
+The Dashboard adapts to the signed-in user’s role. Business owners and managers use it to review performance and navigate to business areas. Drivers and operators with a driver login use it to view and manage their own assigned work—not the company-wide performance and management tools.
+
+<Tabs>
+  <TabItem label="Owner or manager">
+    Review business-wide **Bookings**, **Revenue**, and **New Customers** for a chosen date range. Use the navigation cards to open bookings, customer records, settings, catalog, or billing.
+  </TabItem>
+  <TabItem label="Driver or operator">
+    Open **Transfers**, **Tours** (when applicable), or **Previous Assignments**. Select an assignment to view details and update its status. What information and actions are available can depend on your account permissions.
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Access depends on the account">
+  Drivers need a login with the appropriate role and an operator profile linked to that team member. What they can see or change is controlled by your permissions settings.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Bookings Overview"
+    description="Review, filter, and manage transfer and tour bookings."
+    href="/docs/en/bookings/01-overview"
+  />
+  <LinkCard
+    title="Driver App Overview"
+    description="See what drivers can view and do from their Dashboard."
+    href="/docs/en/team/04-driver-app-overview"
+  />
+  <LinkCard
+    title="Drivers & Operators"
+    description="Set up operators and link internal drivers to their logins."
+    href="/docs/en/team/02-operators"
+  />
+</CardGrid>

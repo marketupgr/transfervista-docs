@@ -1,0 +1,53 @@
+---
+title: Transfer Operator Partners
+description: Set up external partner companies as operators and assign them to transfer bookings.
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Use a **Transfer Operator Partner** when another company—such as a subcontracted fleet—will carry out one of your transfers. Create a partner record, add an Operator linked to it, then assign that Operator to a booking. The partner receives assignment notifications by email and can accept or decline when that option is enabled.
+
+## Set up a partner operator
+
+<Steps>
+
+1. **Create the partner.** Go to **Members > Partners** and select **New Partner**. Enter the partner's name or business title and contact details, then save. Add a **Contact Email** if the partner should receive assignment notifications; the contact phone is optional.
+
+   ![New Partner form](../../../../assets/screenshots/transfer-operators-new-partner.png)
+
+2. **Add an Operator linked to the partner.** Go to **Members > Operators** and select **New Operator**. In the **Member** card, choose the partner from the **Partner** dropdown rather than choosing a team member. If needed, use **Create one here** to add the partner first.
+
+   ![New Operator form with a partner selected](../../../../assets/screenshots/transfer-operators-new-operator.png)
+
+3. **Configure and save the Operator.** Set the assignment acceptance option, commission, vehicles, and other Operator details as needed.
+
+</Steps>
+
+<Aside type="tip" title="Example: subcontracted fleet">
+If your own vehicles are fully booked for an Athens Airport transfer, create a partner record for a subcontracted fleet such as **Aegean Fleet**, add an Operator linked to that partner, and assign the Operator to the booking. The assignment request goes to the partner's contact email.
+</Aside>
+
+## Assignment notifications and responses
+
+When you assign a partner Operator to a transfer, TransferVista sends an assignment notification to the partner's **Contact Email**. If **Operator must accept or deny assigned transfers** is enabled for that Operator, the email includes links to **Accept Transfer** or **Decline Transfer**. Set up the notification email in [Email Templates](/docs/en/communications/01-email-templates).
+
+## Partner Operators and Member Operators
+
+| Operator type | Linked to | How assignment notifications work |
+| --- | --- | --- |
+| **Partner Operator** | A Partner record for an external company | Sent to the partner's contact email; accept/decline links are included when acceptance is required. |
+| **Member Operator** | A team Member record | The member can use the driver app to view and manage assignments if they have the Driver role or a more privileged role. |
+
+Partner Operators appear in the Operators list and can be selected in the **Assign to** dropdown on a booking's [Booking Details](/docs/en/bookings/02-booking-details) page. They are grouped under the partner's name. Unlike a Member Operator, a Partner Operator is linked to an external partner record, not a team member.
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Partners Overview" href="/docs/en/team/07-partners-overview" />
+  <LinkCard title="Booking Partners" href="/docs/en/team/08-booking-partners" />
+  <LinkCard title="Members" href="/docs/en/team/01-members" />
+  <LinkCard title="Operators" href="/docs/en/team/02-operators" />
+  <LinkCard title="Assigning Operators" href="/docs/en/bookings/05-assigning-operators" />
+  <LinkCard title="Booking Details" href="/docs/en/bookings/02-booking-details" />
+  <LinkCard title="Email Templates" href="/docs/en/communications/01-email-templates" />
+</CardGrid>

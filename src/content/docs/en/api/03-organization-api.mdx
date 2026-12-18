@@ -1,0 +1,375 @@
+---
+title: Organization API
+description: Use the Organization API to manage bookings, quotes, tours, vehicles, extras, documents, location pings, and reporting for one organization.
+---
+
+import { Aside, CardGrid, LinkButton, LinkCard, Steps } from '@astrojs/starlight/components';
+
+The Organization API lets you read and manage the transfer and tour information for one organization. You can create quotes and bookings, look up tours and vehicles, retrieve extras and voucher links, record driver locations, and view booking statistics.
+
+Every request uses your organization's subdomain:
+
+`https://<your-subdomain>.reserve-transfer.com/api/json`
+
+For example, the demo organization's base URL is `https://demo-org.reserve-transfer.com/api/json`.
+
+<LinkButton href="https://demo-org.reserve-transfer.com/api/json/swaggerui#/">Open the Organization API in Swagger UI</LinkButton>
+
+Use the Swagger UI to explore the available operations and their full request and response schemas. Replace the demo host with your organization's host when making requests.
+
+![Organization API Swagger UI](../../../../assets/screenshots/api-swagger-org.png)
+
+## Before you begin
+
+You need:
+
+- Your organization's subdomain.
+- A bearer JWT from the Base API login endpoints. See the [Base API](/docs/en/api/02-base-api).
+- A client that can send JSON requests.
+
+Send these headers with requests:
+
+| Header | Value |
+| --- | --- |
+| `Authorization` | `Bearer <token>` |
+| `Accept` | `application/vnd.api+json` |
+| `Content-Type` | `application/vnd.api+json` for requests with a body |
+
+The API uses JSON:API 1.0. Request bodies use a `data` object containing a resource `type` and its `attributes`. Successful responses use `data`, and may also include `included` and `meta`. The subdomain scopes each request to that organization, so use the correct host as well as a valid token.
+
+<Aside type="caution" title="Take care with write requests">
+Creating, updating, cancelling, or changing the status of a booking can affect real operations. Test with care, and confirm the organization subdomain before sending a write request.
+</Aside>
+
+## Endpoint overview
+
+### Bookings
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/bookings` | List bookings. Supports filters, sorting, pagination, `include`, and sparse fieldsets. Filterable fields include `id`, `reference_no`, `status`, `pickup_at`, `origin`, `destination`, contact details, passenger and luggage counts, `trip_kind`, and `vehicle_id`, among others. |
+| `POST` | `/bookings` | Create a booking from a quote. `quote_id` (UUID) is required. Optional attributes include contact details, `billing_email`, `customer_notes`, `flight_number`, `ferry_name`, `vehicle_id`, and `extras`. |
+| `POST` | `/bookings/transfer` | Create a transfer booking directly. Required attributes: `payment_method` and `pickup_at`. Payment methods are `online`, `on_arrival`, `on_arrival_with_deposit`, `paid_by_partner`, and `complimentary`. Other attributes include origin and destination, passenger and luggage counts, contact details, trip details, `vehicle_id`, `extras`, `price`, and `stops`. |
+| `GET` | `/bookings/{id}` | Get a booking by ID. |
+| `PATCH` | `/bookings/{id}` | Update a booking. The body requires `data.id` and `data.type` set to `booking`. Updatable attributes include contact details, origin and destination, pickup details, passenger and luggage counts, flight or ferry details, `vehicle_id`, payment method, prices, `stops`, and notes. |
+| `GET` | `/bookings/mine` | List bookings assigned to the current user. Supports filters, sorting, pagination, `include`, and sparse fieldsets. |
+| `GET` | `/bookings/assigned-to-me` | **Deprecated.** Use `/bookings/mine`. |
+| `PATCH` | `/bookings/{id}/accept-assignment` | Accept an operator assignment. |
+| `PATCH` | `/bookings/{id}/reject-assignment` | Reject an operator assignment. |
+| `PATCH` | `/bookings/{id}/cancel` | Cancel a booking. |
+| `PATCH` | `/bookings/{id}/complete` | Mark a booking completed. |
+| `PATCH` | `/bookings/{id}/no-show` | Mark a booking as a no-show. |
+| `PATCH` | `/bookings/{id}/pick-up` | Mark a booking as picked up. |
+| `PATCH` | `/bookings/{id}/ping-location` | **Deprecated.** Use `POST /location-pings`. |
+
+Booking statuses include `pending_payment`, `pending`, `accepted`, `assignment_requested`, `assignment_rejected`, `assigned`, `picked_up`, `completed`, `no_show`, and `cancelled`. Booking responses can include attributes such as `reference_no`, `status`, `trip_kind`, contact details, passenger and luggage counts, origin, destination, `pickup_at`, distance and estimated duration, `vehicle_id`, operator commission, total price, deposit, and payment-on-arrival details.
+
+### Quotes
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `POST` | `/quotes` | Create a transfer quote. Required attributes: `origin`, `destination`, `pickup_date` (date), and `pickup_time` (time). `passenger_count` and `luggage_count` are optional. |
+| `POST` | `/quotes/transfer` | **Deprecated.** Use `POST /quotes`. |
+
+A quote response can include its ID, origin, destination, pickup time, distance, estimated duration, passenger and luggage counts, prices, extras, total price, expiry, and creation time.
+
+### Tours
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/tours` | List tours. Supports filters, sorting, `include`, sparse fieldsets, and the `lang` query parameter. |
+| `GET` | `/tours/{id}` | Get a tour by ID. |
+
+Tour attributes include title, excerpt, description, location, activity type, category, duration, capacities, prices, packages, itinerary, departure details, and featured status.
+
+### Vehicles
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/vehicles` | List vehicles. Supports filters, sorting, pagination, `include`, and sparse fieldsets. |
+| `GET` | `/vehicles/{id}` | Get a vehicle by ID. |
+
+Vehicle attributes include title, passenger capacity, luggage capacity, image, and description.
+
+### Extras
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/extras` | List extras. Supports filters, sorting, `include`, and sparse fieldsets. |
+| `GET` | `/extras/{id}` | Get an extra by ID. |
+
+Extra attributes include name, price, image, maximum quantity per booking, and free quantity.
+
+### Documents
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/documents/voucher/{booking_id}` | Retrieve a voucher document resource for a booking. Its attributes include a document `type` (`voucher`, `voucher_5a`, `receipt`, or `invoice`) and an `object` string containing the document link or object value. |
+
+### Location pings
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `POST` | `/location-pings` | Record a location ping. Required attributes: numeric `lat` and `lon`. You can optionally include `booking_id` (integer) to associate the ping with a booking. |
+
+### Reporting
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `GET` | `/reporting/stats` | Get booking statistics. Optional query parameters: `start_date`, `end_date` (dates), and `status`. Returns `bookings_count`, `start_date`, `end_date`, and `total_operator_commission`. |
+
+The bookings count respects the date and status filters. By default, the count excludes cancelled, no-show, and pending bookings.
+
+## Common query parameters
+
+Use these query parameters on endpoints that support them. The endpoint overview notes which resources accept each option.
+
+| Parameter | What it does |
+| --- | --- |
+| `include` | Include related resources in the response. |
+| `fields[resource]` | Return only selected fields for a resource, such as `fields[booking]`. |
+| `filter[field][operator]` | Filter records by a field and comparison operator, such as `filter[status][eq]`. |
+| `sort` | Sort the returned records. |
+| `page[limit]` | Set the maximum number of records in a page. |
+| `page[offset]` | Skip a number of records before returning the page. |
+| `page[after]`, `page[before]`, `page[count]` | Use cursor or count pagination options where supported. |
+
+This example requests up to 25 assigned bookings and selects a smaller set of booking fields. `--data-urlencode` safely encodes query parameter names containing brackets.
+
+```bash
+BASE_URL="https://demo-org.reserve-transfer.com/api/json"
+
+curl --get "$BASE_URL/bookings" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --data-urlencode "page[limit]=25" \
+  --data-urlencode "fields[booking]=id,reference_no,type,trip_kind,status,contact_name,contact_phone,contact_email,passenger_count,luggage_count,origin,destination,pickup_at,flight_number,ferry_name,customer_notes" \
+  --data-urlencode "filter[status][eq]=assigned"
+```
+
+## Workflow examples
+
+The examples use the demo base URL. Set `BASE_URL` in your shell and replace `<token>` and any ID placeholders with your own values before running a request.
+
+```bash
+BASE_URL="https://demo-org.reserve-transfer.com/api/json"
+```
+
+### Get a quote and create a booking
+
+<Steps>
+
+1. Request a quote with the trip details.
+
+   ```bash
+   curl --request POST "$BASE_URL/quotes" \
+     --header "Authorization: Bearer <token>" \
+     --header "Accept: application/vnd.api+json" \
+     --header "Content-Type: application/vnd.api+json" \
+     --data '{
+       "data": {
+         "type": "quote",
+         "attributes": {
+           "origin": "Athens International Airport",
+           "destination": "Syntagma Square, Athens",
+           "pickup_date": "2026-05-20",
+           "pickup_time": "10:00",
+           "passenger_count": 2,
+           "luggage_count": 2
+         }
+       }
+     }'
+   ```
+
+2. Read the quote ID from the returned quote resource. The response also includes quote details such as the total price; this abbreviated shape is illustrative.
+
+   ```json
+   {
+     "data": {
+       "type": "quote",
+       "id": "<quote-id>",
+       "attributes": {
+         "total_price": "<returned-total-price>",
+         "expires_at": "<returned-expiry>"
+       }
+     }
+   }
+   ```
+
+3. Create a booking using that quote ID and the customer's contact details.
+
+   ```bash
+   curl --request POST "$BASE_URL/bookings" \
+     --header "Authorization: Bearer <token>" \
+     --header "Accept: application/vnd.api+json" \
+     --header "Content-Type: application/vnd.api+json" \
+     --data '{
+       "data": {
+         "type": "booking",
+         "attributes": {
+           "quote_id": "<quote-id>",
+           "contact_name": "Alex Morgan",
+           "contact_email": "alex@example.com",
+           "contact_phone": "+30 210 555 0100",
+           "flight_number": "A3 612"
+         }
+       }
+     }'
+   ```
+
+</Steps>
+
+### Create a direct transfer booking
+
+Use `/bookings/transfer` when you are creating the booking directly rather than starting from a quote. The example uses the required `payment_method` and `pickup_at` attributes.
+
+```bash
+curl --request POST "$BASE_URL/bookings/transfer" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --header "Content-Type: application/vnd.api+json" \
+  --data '{
+    "data": {
+      "type": "booking",
+      "attributes": {
+        "payment_method": "on_arrival",
+        "pickup_at": "2026-05-20T10:00:00Z",
+        "origin": "Athens International Airport",
+        "destination": "Syntagma Square, Athens",
+        "passenger_count": 2,
+        "luggage_count": 2,
+        "contact_name": "Alex Morgan",
+        "contact_email": "alex@example.com",
+        "contact_phone": "+30 210 555 0100"
+      }
+    }
+  }'
+```
+
+The Swagger UI shows the exact schema and the other supported attributes for direct transfer bookings.
+
+### List and filter bookings
+
+Use `GET /bookings` to retrieve a `data` array of booking resources. The following request selects specific fields, filters by assigned status, and limits the page to 25 records.
+
+```bash
+curl --get "$BASE_URL/bookings" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --data-urlencode "fields[booking]=id,reference_no,status,contact_name,origin,destination,pickup_at" \
+  --data-urlencode "filter[status][eq]=assigned" \
+  --data-urlencode "page[limit]=25"
+```
+
+### Update a booking or change its status
+
+Send a partial update to the booking resource. The update body includes the booking ID and uses `booking` as its resource type.
+
+```bash
+curl --request PATCH "$BASE_URL/bookings/<booking-id>" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --header "Content-Type: application/vnd.api+json" \
+  --data '{
+    "data": {
+      "id": "<booking-id>",
+      "type": "booking",
+      "attributes": {
+        "contact_phone": "+30 210 555 0101",
+        "customer_notes": "Please call on arrival."
+      }
+    }
+  }'
+```
+
+Use the action endpoints to mark a booking as picked up or completed. Replace `<booking-id>` with the booking's ID.
+
+```bash
+curl --request PATCH "$BASE_URL/bookings/<booking-id>/pick-up" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --header "Content-Type: application/vnd.api+json" \
+  --data '{"data":{"type":"booking","id":"<booking-id>","attributes":{}}}'
+```
+
+```bash
+curl --request PATCH "$BASE_URL/bookings/<booking-id>/complete" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --header "Content-Type: application/vnd.api+json" \
+  --data '{"data":{"type":"booking","id":"<booking-id>","attributes":{}}}'
+```
+
+Other booking actions include accepting or rejecting an assignment, cancelling a booking, and marking it as a no-show. See the endpoint overview for their paths.
+
+### Send a location ping
+
+Send numeric latitude and longitude values. The `booking_id` field is optional; the example shows it as an integer.
+
+```bash
+curl --request POST "$BASE_URL/location-pings" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json" \
+  --header "Content-Type: application/vnd.api+json" \
+  --data '{
+    "data": {
+      "type": "location_ping",
+      "attributes": {
+        "lat": 37.9838,
+        "lon": 23.7275,
+        "booking_id": 12345
+      }
+    }
+  }'
+```
+
+### Get a voucher document
+
+Request the voucher document resource for a booking. The response includes a document `type` and an `object` string with the document link or object value.
+
+```bash
+curl --request GET "$BASE_URL/documents/voucher/<booking-id>" \
+  --header "Authorization: Bearer <token>" \
+  --header "Accept: application/vnd.api+json"
+```
+
+## Errors
+
+An error response contains an `errors` array. Each error can include `status`, `title`, `detail`, and `code`; the response also includes the JSON:API version.
+
+```json
+{
+  "errors": [
+    {
+      "status": "<HTTP status>",
+      "title": "<short error title>",
+      "detail": "<error explanation>",
+      "code": "<error code>"
+    }
+  ],
+  "jsonapi": {
+    "version": "1.0"
+  }
+}
+```
+
+Check the error detail and code to understand what needs to change in the request. The Swagger UI documents the full response schemas for each operation.
+
+<LinkButton href="https://demo-org.reserve-transfer.com/api/json/swaggerui#/">View full schemas in Swagger UI</LinkButton>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="JSON API Overview" href="/docs/en/api/01-overview">
+    Learn about the JSON:API format and conventions used across the API.
+  </LinkCard>
+  <LinkCard title="Base API" href="/docs/en/api/02-base-api">
+    Learn how to authenticate with the Base API and obtain a bearer token.
+  </LinkCard>
+  <LinkCard title="Bookings Overview" href="/docs/en/bookings/01-overview">
+    Learn how bookings are managed in TransferVista.
+  </LinkCard>
+  <LinkCard title="Status Workflow" href="/docs/en/bookings/04-status-workflow">
+    Review booking statuses and how bookings move through their workflow.
+  </LinkCard>
+</CardGrid>

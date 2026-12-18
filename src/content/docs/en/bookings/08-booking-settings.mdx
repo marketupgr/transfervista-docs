@@ -1,0 +1,54 @@
+---
+title: Booking Settings
+description: Set booking reference prefixes and choose where customers can return after booking.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use **Settings > Bookings** to customize transfer and tour reference prefixes and set a return link for customers. This page covers those options; you can find payment and pricing controls on their dedicated pages.
+
+## Set booking reference prefixes
+
+A reference prefix appears at the start of a booking's reference number, making it easier to recognize the type of booking.
+
+<Tabs>
+  <TabItem label="Transfer bookings">
+    Edit **Transfer Booking Reference Number Prefix**. For example, with `TRF-`, transfer references look like `TRF-001` and `TRF-002`.
+  </TabItem>
+  <TabItem label="Tour bookings">
+    If the Tours add-on is enabled, edit **Tour Booking Reference Number Prefix**. For example, `TOU-` gives tour references like `TOU-001`.
+  </TabItem>
+</Tabs>
+
+## Set a booking return URL
+
+The **Booking Return URL** is a link customers can select after a successful booking to return to your website. It appears on the thank-you page and may also appear on other pages during booking.
+
+For example, enter `https://example.com` to give customers a link back to your website's home page.
+
+<Aside type="tip" title="Use a page customers will recognize">
+  You can use your website's home page or another page that makes sense for customers after they book.
+</Aside>
+
+## Change and save these settings
+
+<Steps>
+1. In the sidebar, open **Settings**, then select **Bookings**.
+2. Edit the transfer or tour reference prefix, and/or enter your **Booking Return URL**.
+3. Select **Save** in the top-right corner to apply your changes.
+</Steps>
+
+## Related settings
+
+<CardGrid>
+  <LinkCard
+    title="Payment Methods"
+    description="Choose how customers can pay for transfer and tour bookings."
+    href="/docs/en/bookings/06-payments"
+  />
+  <LinkCard
+    title="Pricing & Booking Rules"
+    description="Set minimum trip requirements, return-booking discounts, and price rounding."
+    href="/docs/en/services/06-pricing-rules"
+  />
+</CardGrid>

@@ -1,0 +1,216 @@
+---
+title: Payments
+description: Choose how customers pay, track booking balances, and connect Stripe for online payments.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+
+Use this page to choose payment options for new bookings and keep track of money received for existing bookings. You can take full payment online, collect a deposit and the rest on arrival, or record payments you receive outside TransferVista.
+
+![Booking details showing payment information and recorded payments](../../../../assets/screenshots/payments.png)
+
+## Choose payment methods
+
+You can offer one or more of these payment methods to customers:
+
+<CardGrid>
+  <Card title="Pay on arrival">
+    The customer pays the driver when they meet. No online payment is collected at booking.
+  </Card>
+  <Card title="Pay online">
+    The customer pays the full booking amount online when booking. Stripe is required.
+  </Card>
+  <Card title="Pay on arrival with a deposit">
+    The customer pays a percentage online and the remaining balance to the driver. Stripe is required.
+  </Card>
+</CardGrid>
+
+### Set up your payment options
+
+<Steps>
+
+1. In TransferVista, open **Settings** from the sidebar and select **Bookings**.
+
+2. Find **Payment Methods** and enable the options you want customers to see:
+   - **Enable payment on arrival**
+   - **Enable payment online**
+   - **Enable payment on arrival with deposit**
+
+3. If you enabled deposits, enter the **Deposit %**. For example, enter `20` for a 20% deposit. On a €100 booking, the customer pays €20 online and owes €80 on arrival.
+
+4. Click **Save**.
+
+</Steps>
+
+![Payment method options in Booking Settings](../../../../assets/screenshots/payment-methods.png)
+
+<Aside type="tip" title="When to use a deposit">
+  A deposit can help secure a booking without asking the customer to pay the full amount upfront. You can offer several methods at once so customers can choose at checkout.
+</Aside>
+
+<Aside type="caution" title="Online payments need Stripe">
+  Full online payments and deposits are processed through Stripe. Connect Stripe before enabling these options. See [Set up Stripe](#set-up-stripe).
+</Aside>
+
+## Check a booking's payment status
+
+Open a booking to see its **Payment Information** and **Payments** sections. Payment Information shows the selected method and amounts; Payments lists transactions recorded for that booking.
+
+| Field | What it means |
+|---|---|
+| **Payment** | The method selected, such as On arrival, Online, or Deposit. |
+| **Billing** | The customer's billing email. |
+| **Transfer Price** | The base transfer price. |
+| **Deposited** | The amount recorded as already paid. |
+| **Payment on Arrival** | The amount still expected on arrival. |
+| **Total** | The full booking amount. |
+
+A booking is fully paid when recorded payments add up to its total. If an amount remains, **Payment on Arrival** shows what is still due from the customer.
+
+## Manage payments for an existing booking
+
+### Online payments
+
+When a customer pays online during booking, TransferVista records the payment in the booking's **Payments** section and updates the amounts. If the full amount was paid, **Payment on Arrival** is €0.
+
+### Send a payment link
+
+Send a link when a customer needs to pay some or all of an outstanding balance online. The customer completes the payment through Stripe.
+
+<Steps>
+
+1. Open the booking details.
+
+2. In **Payments**, click **Send Payment Link**.
+
+3. Enter the amount to request. It can be a partial payment or the full amount still due.
+
+4. Click **Send**.
+
+</Steps>
+
+![Send Payment Link window](../../../../assets/screenshots/payment-link.png)
+
+<Aside type="note">
+  You can use a payment link to collect a deposit or the remaining balance after confirming the booking with the customer. Online payments must be set up for this option to work.
+</Aside>
+
+### Record an offline payment
+
+Use **Add Offline Deposit** to keep a record of money received outside TransferVista, such as a bank transfer, cash payment, or cheque.
+
+<Steps>
+
+1. Open the booking details and go to **Payments**.
+
+2. Click **Add Offline Deposit**.
+
+3. Enter the amount received. Add a note about the payment if needed.
+
+4. Click **Add** to save the record.
+
+</Steps>
+
+The **Deposited** amount increases and **Payment on Arrival** decreases, so your team can see what is still owed.
+
+## Common payment workflows
+
+<Tabs>
+  <TabItem label="Full online payment">
+    1. The customer books and pays the full amount online.
+    2. TransferVista records the payment in **Payments**.
+    3. **Payment on Arrival** is €0, so the driver does not need to collect payment.
+  </TabItem>
+  <TabItem label="Deposit and balance">
+    1. The customer pays the deposit online. For example, with a €100 booking and a 20% deposit, they pay €20.
+    2. The booking shows €20 as **Deposited** and €80 as **Payment on Arrival**.
+    3. The driver collects the remaining €80 from the customer.
+  </TabItem>
+  <TabItem label="Pay on arrival">
+    1. The customer chooses to pay on arrival and does not pay online.
+    2. **Deposited** is €0 and **Payment on Arrival** shows the full booking amount.
+    3. The driver collects the full amount from the customer.
+  </TabItem>
+  <TabItem label="Record money received">
+    1. The customer pays you outside TransferVista, for example by bank transfer.
+    2. Add the amount to the booking with **Add Offline Deposit**.
+    3. Check the updated **Payment on Arrival** amount to see what the driver should still collect.
+  </TabItem>
+</Tabs>
+
+## Set up Stripe
+
+Stripe lets you collect online payments for bookings and payment links. You will need a Stripe account, a **publishable key**, and a **restricted key** with payment permissions.
+
+<Steps>
+
+1. Create a [Stripe account](https://stripe.com) if you do not already have one.
+
+2. In your Stripe Dashboard, go to **Developers > API keys**.
+
+   ![Stripe Dashboard menu for finding API keys](../../../../assets/screenshots/stripe-1.png)
+
+3. Click **Create restricted key**.
+
+4. When asked how you will use the key, choose **Providing this key to another website**, then continue.
+
+5. Name the key (for example, `TransferVista`) and enter this website address when prompted:
+
+   ```text
+   https://reserve-transfer.com
+   ```
+
+6. Follow Stripe's prompts to give the restricted key the required payment permissions, then create it. Copy the key (it starts with `rk_`).
+
+   ![Stripe API keys, including the restricted key](../../../../assets/screenshots/stripe-2-keys.png)
+
+7. In TransferVista, open **Settings > Integrations**. Paste the restricted key into **Stripe Secret key**.
+
+8. Back in Stripe, copy the **Publishable key** from **Standard keys** (it starts with `pk_`) and paste it into **Stripe Publishable key** in TransferVista.
+
+9. Click **Save**.
+
+</Steps>
+
+<Aside type="caution" title="Keep your keys private">
+  Treat your restricted key like a password. Do not share it in messages or publish it on your website; enter it only in TransferVista's Stripe settings.
+</Aside>
+
+<Aside type="note" title="Test before accepting real payments">
+  Stripe provides separate test and live keys. Use matching test keys while testing, then replace them with the matching live publishable and restricted keys when you are ready to accept real payments.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Bookings Overview"
+    description="Find and manage your bookings."
+    href="/docs/en/bookings/01-overview"
+  />
+  <LinkCard
+    title="Booking Details"
+    description="See the payment information and actions available on an individual booking."
+    href="/docs/en/bookings/02-booking-details"
+  />
+  <LinkCard
+    title="Booking Settings"
+    description="Choose payment methods and other booking options."
+    href="/docs/en/bookings/08-booking-settings"
+  />
+  <LinkCard
+    title="Pricing & Booking Rules"
+    description="Review the rules that affect booking prices and totals."
+    href="/docs/en/services/06-pricing-rules"
+  />
+  <LinkCard
+    title="Integrations"
+    description="Connect Google Calendar, Analytics, and Ads."
+    href="/docs/en/communications/03-integrations"
+  />
+  <LinkCard
+    title="Vouchers"
+    description="Create and share booking vouchers."
+    href="/docs/en/bookings/07-vouchers"
+  />
+</CardGrid>

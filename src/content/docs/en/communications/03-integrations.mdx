@@ -1,0 +1,100 @@
+---
+title: Integrations
+description: Connect Google Calendar, Google Analytics, and Google Ads to TransferVista.
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Use integrations to sync bookings with Google Calendar and measure activity from your booking form and ads. In TransferVista, open **Settings** in the sidebar and select **Integrations**. After changing an integration, click **Save** in the top right.
+
+## Stripe
+
+Stripe setup and payment options are now covered with the booking payment settings.
+
+<CardGrid>
+  <LinkCard
+    title="Set up Stripe and online payments"
+    href="/docs/en/bookings/06-payments"
+    description="Connect Stripe and choose how customers can pay for bookings."
+  />
+</CardGrid>
+
+## Google Calendar
+
+Connect Google Calendar to see new bookings alongside your other appointments. Google opens its own sign-in and permission screen (OAuth), where you choose an account and approve calendar access. TransferVista then automatically creates a calendar event for each new booking.
+
+### Connect your calendar
+
+<Steps>
+
+1. In **Integrations**, click **Sign in with Google**.
+2. Select the Google account that owns the calendar you want to use.
+3. Grant TransferVista permission to access your calendar.
+4. Once connected, TransferVista automatically syncs new bookings to Google Calendar.
+
+</Steps>
+
+<Aside type="caution" title="Use a calendar you own">
+You must be the calendar owner to send events to it. A shared calendar where you only have editing access will not work. You must also grant calendar access during Google sign-in; otherwise, you may see **“Failed to load calendars.”**
+</Aside>
+
+## Google Analytics
+
+Google Analytics tracks visitors to your booking form and booking conversions. You need a Google Analytics 4 (GA4) property to connect it.
+
+| Field | What to enter |
+|---|---|
+| **GA Measurement ID** | Your GA4 Measurement ID, in the format `G-XXXXXXXXXX`. Find it in your Google Analytics property settings. |
+
+### Add your Measurement ID
+
+<Steps>
+
+1. Create a [Google Analytics 4 property](https://analytics.google.com) if you do not already have one.
+2. In Google Analytics, open **Admin > Data Streams** and select your web stream.
+3. Copy the **Measurement ID** (it starts with `G-`).
+4. Paste it into **GA Measurement ID** in TransferVista.
+5. Click **Save**.
+
+</Steps>
+
+## Google Ads
+
+Use Google Ads conversion tracking to measure bookings from your ads. Set up Google Analytics first; it is required for Google Ads tracking to work.
+
+| Field | What to enter |
+|---|---|
+| **Conversion ID** | Your Google Ads conversion ID, in the format `AW-XXXXXXXXX`. Find it in your Google Ads account under **Tools > Conversions**. |
+| **Conversion Label** | The label for the booking conversion action. Google Ads provides it when you set up the conversion tag. |
+
+### Set up conversion tracking
+
+<Steps>
+
+1. Open your [Google Ads account](https://ads.google.com) and go to **Tools & Settings > Conversions**.
+2. Create a conversion action for website bookings.
+3. In the tag setup, copy the **Conversion ID** and **Conversion Label**.
+4. Enter both values in their matching fields in TransferVista.
+5. Click **Save**.
+
+</Steps>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Calendar View"
+    href="/docs/en/bookings/03-calendar"
+    description="Review your booking schedule in TransferVista."
+  />
+  <LinkCard
+    title="Booking Form Overview"
+    href="/docs/en/booking-form/01-overview"
+    description="Learn what customers see when they book with you."
+  />
+  <LinkCard
+    title="Business Settings"
+    href="/docs/en/start-here/05-business-settings"
+    description="Review the settings for your business account."
+  />
+</CardGrid>

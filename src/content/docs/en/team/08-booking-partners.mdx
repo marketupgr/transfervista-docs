@@ -1,0 +1,108 @@
+---
+title: Booking Partners
+description: Set up partners to take bookings through a dedicated link and manage their commission and booking options.
+---
+
+import { Aside, Steps, Tabs, TabItem, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Booking partners—such as hotels or travel agents—can create bookings for your transfers or tours using their own booking link. Set up what they can book, how commission is added, and who can access their partner dashboard.
+
+## Create a booking partner
+
+<Steps>
+
+1. Go to **Members > Partners** and select **New Partner**.
+2. Enter the partner's **Name/Business/Title**. Add a **Contact Name**, **Contact Email**, and **Contact Phone** if available.
+3. Choose what the partner can book:
+   - **Can Book Transfers** enables transfer bookings through their link.
+   - **Can Book Tours** enables tour bookings through their link. This option appears when the Tours add-on is enabled.
+4. Select **Save**. Open the partner from the list to configure their booking link, commission, booking form options, and users.
+
+</Steps>
+
+![New Partner form with partner details and transfer and tour booking options](../../../../assets/screenshots/booking-partners-new-partner.png)
+
+## Share the booking link or QR code
+
+On the partner's page, the **Booking Link** card contains their unique booking form link. Copy the link to share it, or download its QR code as a PNG.
+
+## Set commission
+
+Commission is added on top of your prices, so the customer pays the base price plus commission.
+
+<Tabs>
+  <TabItem label="Transfers">
+    Under **Transfer Bookings > Commission Rates**, add one or more rates by **Price List Group**. Enter a **Commission Rate %** for each group.
+
+    Partner price lists also add commission on top of the base price-list prices. See [Price Lists](/docs/en/services/05-price-lists).
+  </TabItem>
+  <TabItem label="Tours">
+    Set the **Tour Commission Rate %** for tour bookings. Tour booking options are available when the Tours add-on is enabled.
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Commission example">
+If the base price is **€100** and the commission rate is **10%**, commission adds **€10**. The customer is charged **€110** in total (€100 + €10).
+</Aside>
+
+## Choose allowed areas and addresses
+
+In the partner's **Transfer Bookings** card, choose which areas and addresses they can use for pickup and drop-off:
+
+- Enable the areas and addresses the partner may book from or to.
+- **Only allow enabled areas/addresses** restricts the partner to the enabled choices.
+- **Require booking from/to these areas** makes a transfer start or end in one of the selected areas.
+
+For details about setting up areas, see [Pricing Areas](/docs/en/services/03-pricing-areas).
+
+## Configure booking form options
+
+The **Booking Form** card controls what information the partner must provide and how their bookings are paid:
+
+- **Require email for bookings** makes a contact email mandatory.
+- **Require flight number for bookings** makes a flight number mandatory.
+- **Payment method** sets how partner bookings are paid:
+  - **Default** uses your organization's default settings.
+  - **Online** lets the customer pay online.
+  - **On arrival** means payment is collected on arrival.
+  - **Paid by partner** marks the booking as paid by the partner; reconcile payment outside TransferVista.
+
+See the [Booking Form Overview](/docs/en/booking-form/01-overview) for more about your booking form, and [Payments](/docs/en/bookings/06-payments) for payment options.
+
+## Invite partner users
+
+In the partner's **Users** section, select **Invite User**, enter a **Display Name** and **Email**, then select **Invite**. The user receives an invitation email and can log in to the partner dashboard to create and view bookings for that partner. You can remove their access from the same section.
+
+## Customize the partner landing page
+
+With the **Landing Page** add-on enabled, customize the partner's booking-form landing page with a **Landing Page Title**, **Partner Logo**, and **Hero Image**.
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Partners Overview"
+    href="/docs/en/team/07-partners-overview"
+    description="Learn about the different partner types."
+  />
+  <LinkCard
+    title="Transfer Operator Partners"
+    href="/docs/en/team/09-transfer-operator-partners"
+    description="Work with partners who fulfill transfers."
+  />
+  <LinkCard
+    title="Drivers & Operators"
+    href="/docs/en/team/02-operators"
+    description="Add and manage your operators."
+  />
+  <LinkCard
+    title="Price Lists"
+    href="/docs/en/services/05-price-lists"
+    description="Manage base and partner price lists."
+  />
+  <LinkCard
+    title="Generating Reports"
+    href="/docs/en/reports/01-generating-reports"
+    description="Learn how to generate reports."
+  />
+</CardGrid>

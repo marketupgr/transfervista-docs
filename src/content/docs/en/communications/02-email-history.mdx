@@ -1,0 +1,94 @@
+---
+title: Email History (Email Log)
+description: Review email statuses, recipients, subjects, dates, and message previews to investigate communication issues.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use **Email History** to check which emails TransferVista has sent, who they were addressed to, and what each message contained. It is useful when a customer, manager, or driver asks about a notification—or when you need to investigate an email that failed.
+
+<CardGrid>
+  <Card title="Check an email">
+    Confirm its recipient, subject, status, and send date and time.
+  </Card>
+  <Card title="Investigate a message">
+    Open an email's full preview to see the exact content recorded in the log.
+  </Card>
+</CardGrid>
+
+## Read the email log
+
+Each row is one email. The list shows:
+
+| Column | What it tells you |
+|---|---|
+| **Status** | Whether the email is marked **Sent**, **Failed**, or **Pending**. |
+| **To** | The recipient email address. |
+| **Subject** | The email's subject line, which can help identify the booking or event. |
+| **Date** | When the email was recorded, including the date and time. |
+
+<Tabs>
+  <TabItem label="Sent">
+    TransferVista marked the email as sent. This does not confirm that the recipient read it or that it appeared in their inbox.
+  </TabItem>
+  <TabItem label="Failed">
+    The email was not sent successfully. Check the recipient address and the relevant email template before asking for help.
+  </TabItem>
+  <TabItem label="Pending">
+    The email is still waiting for a final status. Check the row again later; if it remains pending, contact support with the email details.
+  </TabItem>
+</Tabs>
+
+## Open an email preview
+
+<Steps>
+
+1. In the admin area, open **Emails**, then **Email History**.
+
+2. Find the row using its recipient, subject, status, or date and time.
+
+3. Click the row to open the full preview. Check the message content as well as the recipient and subject.
+
+</Steps>
+
+<Aside type="tip" title="If someone says they did not receive an email">
+Check that the address in **To** is correct. If the status is **Sent**, ask the recipient to check their spam or junk folder too; the status does not show whether they read the message.
+</Aside>
+
+## Troubleshooting example
+
+You expect an acceptance email for booking **TRF-349**, but the customer says it did not arrive. In Email History, find the row with that booking in the subject. If its status is **Failed**, open the preview to confirm the address and message, then check that the corresponding acceptance notification is enabled in [Email Templates](/docs/en/communications/01-email-templates). If the address and template look correct and the email remains failed, contact support with the booking reference, recipient, subject, and date and time.
+
+<Aside type="note" title="Check the booking event too">
+If you cannot find the expected email in the log, first confirm that the related booking action took place—for example, that the booking was accepted or an operator was assigned. See [Booking Status Workflow](/docs/en/bookings/04-status-workflow) and [Assigning Operators](/docs/en/bookings/05-assigning-operators).
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Email Templates"
+    href="/docs/en/communications/01-email-templates"
+    description="Manage the notifications TransferVista sends."
+  />
+  <LinkCard
+    title="Troubleshooting & FAQ"
+    href="/docs/en/start-here/06-troubleshooting"
+    description="Find help with common account and email issues."
+  />
+  <LinkCard
+    title="Booking Status Workflow"
+    href="/docs/en/bookings/04-status-workflow"
+    description="Check the events that can trigger booking updates."
+  />
+  <LinkCard
+    title="Assigning Operators"
+    href="/docs/en/bookings/05-assigning-operators"
+    description="Review how operator assignments are managed."
+  />
+  <LinkCard
+    title="Managing Bookings (Driver App)"
+    href="/docs/en/team/06-driver-managing-bookings"
+    description="See how drivers update a booking during a transfer."
+  />
+</CardGrid>

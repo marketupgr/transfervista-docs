@@ -1,212 +1,190 @@
 ---
 title: Booking Details
-description: View and manage individual booking information, routes, and messages
+description: Review a booking and manage its status, journey, operator, payments, extras, and customer messages.
 ---
 
-![Booking Details](../../../../assets/screenshots/booking-details.png)
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Introduction
+Use the Booking Details page to review a transfer or tour booking and make changes, such as updating its status, recording a payment, or contacting the customer.
 
-The Booking Details page provides a comprehensive view of an individual transfer or tour booking.
-From here, you can view all booking information, manage the booking status, assign operators,
-handle payments, add extras, and communicate with the customer.
+![Booking Details page showing a booking's information and management sections](../../../../assets/screenshots/booking-details.png)
 
-The Booking Details page is organized into several sections:
+## Header and booking status
 
-- **Booking details** - Route and journey details
-- **Contact Information** - Customer details
-- **Operator** - Assignment and vehicle
-- **Payment Information** - Pricing and billing
-- **Payments** - Payment records and deposits
-- **Extras** - Additional services
-- **Messages** - Customer communication
+The header shows who created the booking and when it was created or last updated.
 
-## Header Section
+| Header information | What it means |
+| --- | --- |
+| **Booked by** | The person who created the booking, such as a guest or team member |
+| **Booked at** | When the booking was created |
+| **Last update at** | When the booking was most recently changed |
 
-The header displays miscellaneous booking information and status workflow.
+The status progress shows the booking's place in its workflow:
 
-| Field | Description |
-|-------|-------------|
-| **Booked by** | Who created the booking (Guest or user) |
-| **Booked at** | Date and time the booking was created |
-| **Last update at** | Date and time of the most recent change |
+- **Accepted** — The booking has been received and confirmed.
+- **Assigned** — An operator or driver has been assigned.
+- **Picked Up** — The customer has been collected.
+- **Completed** — The transfer has finished.
 
-### Status Workflow
+A checkmark marks a completed stage; an “x” marks a stage that is still pending. The available action buttons depend on the booking's current status. For details about status changes, see [Status Workflow](/docs/en/bookings/04-status-workflow).
 
-The right side of the header shows the booking's progress through the status workflow:
+### Complete, cancel, or delete a booking
 
-- **Accepted** - Booking has been received and confirmed
-- **Assigned** - An operator/driver has been assigned
-- **Picked Up** - Customer has been collected
-- **Completed** - Transfer has been finished
+Choose the action that matches what happened to the booking:
 
-A checkmark indicates a completed stage, while an "x" indicates a pending stage. For full details on each status and transition rules, see [Status Workflow](/docs/en/bookings/06-status-workflow).
+<Tabs>
+  <TabItem label="Complete">
+    Use **Complete Booking** when the transfer is finished. This button typically appears for bookings that are assigned or picked up.
 
-### Changing Status
+    <Steps>
+    1. Select **Complete Booking**.
+    2. Confirm the action if prompted.
+    </Steps>
 
-To change the booking status, use the action buttons below the status progress bar:
+    The status changes to **Completed**, and the booking moves to your completed bookings list. A customer email may be sent, depending on your [email template settings](/docs/en/communications/01-email-templates).
 
-![Booking Status section showing progress bar with Accepted and Assigned completed, Picked Up and Completed pending, and action buttons below](../../../../assets/screenshots/status-workflow.png)
+    <Aside type="tip" title="Before completing">
+    Confirm the transfer has finished and collect any payment due, if applicable.
+    </Aside>
+  </TabItem>
+  <TabItem label="Cancel">
+    Use **Cancel Booking** if the customer cancels or the transfer will not take place. This action is available before a booking is completed.
 
-##### Complete Booking
+    <Steps>
+    1. Select **Cancel Booking**.
+    2. Confirm the cancellation if prompted.
+    </Steps>
 
-The **Complete Booking** button (purple/blue) allows you to quickly advance the booking to **Completed** status. This button typically appears when the booking is in **Assigned** or **Picked Up** status.
+    The booking is marked **Cancelled** and remains in your records, including in the cancelled bookings filter. A customer email may be sent depending on your email template settings.
 
-When you click **Complete Booking**:
-- The booking status changes to **Completed**
-- The progress bar updates to show all stages completed
-- Email notifications may be sent to the customer (depending on your [Email Templates](/docs/en/communications/01-email-templates) settings)
-- The booking moves to your completed bookings list
+    <Aside type="note" title="Keep the record">
+    Cancellation preserves the booking history for reporting and follow-up. Use delete only when you need to permanently remove a record.
+    </Aside>
+  </TabItem>
+  <TabItem label="Delete">
+    **Delete Booking** permanently removes the booking, and you must confirm the deletion.
 
-:::tip
-Use **Complete Booking** when the transfer has finished and payment (if any) has been collected.
-:::
+    <Steps>
+    1. Select **Delete Booking**.
+    2. Read the confirmation prompt and confirm only if you are sure.
+    </Steps>
 
-##### Cancel Booking
+    The booking is removed from lists and reports. You cannot undo this action.
 
-The **Cancel Booking** button (red) allows you to cancel the booking. This button is available for bookings that haven't been completed yet.
+    <Aside type="caution" title="Permanent action">
+    For a customer cancellation, use **Cancel Booking** instead. Delete is best reserved for records such as test bookings or duplicates that should not be retained.
+    </Aside>
+  </TabItem>
+</Tabs>
 
-When you click **Cancel Booking**:
-- The booking status changes to **Cancelled**
-- The booking is voided and no transfer will take place
-- The booking record is preserved in the system
-- Email notifications may be sent to the customer (depending on your email template settings)
-- The booking will appear in your cancelled bookings filter
+## Transfer details
 
-:::note
-Cancelling a booking keeps the booking record for reporting and historical purposes. If you need to permanently remove a booking, use **Delete Booking** instead.
-:::
+The transfer section contains the journey information provided for the booking. Select **Edit** to change the transfer details.
 
-##### Delete Booking
-
-The **Delete Booking** button (light red/pink with border) permanently removes the booking from the system. Use this action with caution.
-
-When you click **Delete Booking**:
-- A confirmation prompt will appear (you must confirm the deletion)
-- The booking is permanently removed from the system
-- This action cannot be undone
-- The booking will no longer appear in any lists or reports
-
-:::caution
-**Delete Booking** is a permanent action that cannot be undone. Only use this if you need to completely remove a booking record. For most cases, use **Cancel Booking** instead to void the booking while keeping the record.
-:::
-
-**When to use Cancel vs Delete:**
-- **Cancel Booking** - Use when a customer cancels or you need to void a booking but want to keep records for reporting, accounting, or customer service purposes
-- **Delete Booking** - Use only when you need to permanently remove a booking (e.g., test bookings, duplicate entries, or data cleanup)
-
-## Transfer Section
-
-This section displays all journey-related information:
-
-| Field | Description |
-|-------|-------------|
-| **Pickup Date** | Scheduled date and time for pickup |
-| **Pick up from** | Pickup location address |
+| Information | What it means |
+| --- | --- |
+| **Pickup Date** | Scheduled pickup date and time |
+| **Pick up from** | Pickup address |
 | **Drop off** | Destination address |
-| **Flight Number** | Customer's flight number (if provided) |
-| **Ferry Name** | Ferry information (if applicable) |
+| **Flight Number** | Customer's flight number, if provided |
+| **Ferry Name** | Ferry information, if applicable |
 | **Distance** | Calculated route distance in kilometers |
 | **Est. Duration** | Estimated journey time |
 | **Passengers** | Number of passengers |
 | **Luggage** | Number of luggage pieces |
 
-Click the **Edit** button to modify transfer details.
+### Flight tracking
 
-### Flight Tracking
+When a flight number is provided, TransferVista can track the flight status. Use this information to monitor for delays, adjust pickup plans, and keep the customer informed.
 
-When a flight number is provided, TransferVista can track the flight status. This helps you:
+## Operator
 
-- Monitor for delays
-- Adjust pickup times accordingly
-- Keep customers informed
+The operator section shows who is assigned to the booking and the vehicle and commission details.
 
-## Operator Section
-
-This section shows driver assignment information:
-
-| Field | Description |
-|-------|-------------|
-| **Operator** | Assigned driver's or partner's name (empty if unassigned) |
-| **Vehicle** | Vehicle type for this booking |
+| Information | What it means |
+| --- | --- |
+| **Operator** | Assigned driver's or partner's name; blank if no operator is assigned |
+| **Vehicle** | Vehicle type for the booking |
 | **Commission** | Operator's commission amount |
 
-If no operator is assigned, click the **Assign** button to assign a driver. See
-[Assigning Operators](/docs/en/bookings/03-assigning-operators) for more details.
+If no operator is assigned, select **Assign**. See [Assigning Operators](/docs/en/bookings/05-assigning-operators) for the assignment process.
 
-## Payment Information Section
+## Payment information
 
-This section displays pricing and billing details:
+This section summarizes the booking's payment method and amounts.
 
-| Field | Description |
-|-------|-------------|
-| **Payment** | Payment method (On arrival, Online, etc.) |
-| **Billing** | Customer's billing email (linked to customer profile) |
-| **Transfer Price** | Base price for the transfer |
-| **Deposited** | Amount already paid as deposit |
-| **Payment on Arrival** | Amount to be collected at pickup |
+| Information | What it means |
+| --- | --- |
+| **Payment** | Payment method, such as on arrival or online |
+| **Billing** | Customer's billing email |
+| **Transfer Price** | Base transfer price |
+| **Deposited** | Amount already paid as a deposit |
+| **Payment on Arrival** | Amount due at pickup |
 | **Total** | Total booking amount |
 
-## Payments Section
+## Payments
 
-This section shows all payment transactions for the booking:
+The payments section lists recorded transactions with their amounts and dates. You can record a payment made outside the online checkout or send the customer a link to pay online.
 
-- List of recorded payments with amounts and dates
-- **Add Offline Deposit** button to record cash or manual payments
-- **Send Payment Link** button to email a payment link to the customer
+<Tabs>
+  <TabItem label="Offline payment">
+    Use **Add Offline Deposit** to record cash, a bank transfer, or another payment received outside online checkout.
 
-### Recording Offline Payments
+    <Steps>
+    1. Select **Add Offline Deposit**.
+    2. Enter the amount received.
+    3. Add a note about the payment, if useful.
+    4. Save the payment record.
+    </Steps>
 
-If a customer pays via cash, bank transfer, or other offline method:
+    <Aside type="note" title="Example">
+    If the customer pays €45 in cash toward the booking, record €45 so the payment history reflects what you received.
+    </Aside>
+  </TabItem>
+  <TabItem label="Payment link">
+    If the booking is unpaid, select **Send Payment Link** to email the customer a link to pay. The customer can make a partial or full payment. Online payments must be enabled in [Booking Settings](/docs/en/bookings/08-booking-settings).
 
-1. Click **Add Offline Deposit**
-2. Enter the payment amount
-3. Add any notes about the payment
-4. Save the payment record
+    ![Payment link option on a booking](../../../../assets/screenshots/payment-link.png)
+  </TabItem>
+</Tabs>
 
-### Payment Link
+For more on payment handling, see [Payments](/docs/en/bookings/06-payments).
 
-If the booking is unpaid, you can send a payment link to the customer.
-The payment can be partial or full. You must have [online payments enabled](/docs/en/settings/02-bookings)
-to use this feature.
+## Extras
 
+The extras section lists additional services on the booking, such as child seats or meet and greet. Select **Add Extra** to add another service.
 
-## Extras Section
+![Extras listed on a booking](../../../../assets/screenshots/extras-booking.png)
 
-Additional services booked with the transfer:
+<Steps>
+1. Select **Add Extra**.
+2. Choose an extra from the list.
+3. Confirm the addition.
+</Steps>
 
-- List of extras (child seats, meet & greet, etc.) with prices
-- **Add Extra** button to add additional services
+The booking total updates automatically. See [Extras](/docs/en/services/02-extras) to learn about setting up extra services.
 
-### Adding Extras
+## Messages to the customer
 
-To add an extra to the booking:
+The messages section shows the history of messages sent to the customer. To send a new message:
 
-1. Click **Add Extra**
-2. Select the extra service from the list
-3. Confirm the addition
+<Steps>
+1. Select **Send Message**.
+2. Write your message.
+3. Send it.
+</Steps>
 
-The booking total will be updated automatically.
+Messages are sent to the customer's email address. You can manage the message content in [Email Templates](/docs/en/communications/01-email-templates).
 
-## Messages to Customer Section
+## Related pages
 
-This section allows you to communicate directly with the customer:
-
-- View history of messages sent to the customer
-- **Send Message** button to compose a new message
-
-### Sending Messages
-
-To send a message to the customer:
-
-1. Click **Send Message**
-2. Compose your message
-3. Send the message
-
-Messages are sent to the customer's email address.
-
-## Related Pages
-
-- [Assigning Operators](/docs/en/bookings/03-assigning-operators) - Learn about driver assignment
-- [Status Workflow](/docs/en/bookings/06-status-workflow) - Understanding booking lifecycle
-- [Payments](/docs/en/bookings/04-payments) - Payment handling in detail
+<CardGrid>
+  <LinkCard title="Status Workflow" href="/docs/en/bookings/04-status-workflow" description="Understand booking statuses and how they change." />
+  <LinkCard title="Assigning Operators" href="/docs/en/bookings/05-assigning-operators" description="Assign a driver or partner to a booking." />
+  <LinkCard title="Payments" href="/docs/en/bookings/06-payments" description="Learn more about collecting and recording payments." />
+  <LinkCard title="Booking Settings" href="/docs/en/bookings/08-booking-settings" description="Review booking and online payment settings." />
+  <LinkCard title="Extras" href="/docs/en/services/02-extras" description="Set up additional services customers can book." />
+  <LinkCard title="Vouchers" href="/docs/en/bookings/07-vouchers" description="Learn about booking vouchers." />
+  <LinkCard title="Calendar View" href="/docs/en/bookings/03-calendar" description="Review bookings in the calendar." />
+  <LinkCard title="Email Templates" href="/docs/en/communications/01-email-templates" description="Manage emails sent to customers." />
+</CardGrid>

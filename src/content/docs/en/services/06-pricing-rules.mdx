@@ -1,0 +1,69 @@
+---
+title: Pricing & Booking Rules
+description: Set minimum transfer requirements, return booking discounts, and price rounding.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use these settings to decide which transfer journeys customers can book, offer a discount on return bookings, and control how calculated prices are rounded. You’ll find them under **Settings > Bookings**.
+
+## Set minimum service requirements
+
+Minimum requirements help you avoid accepting transfer journeys that are too short. Set either or both values in **Minimum service requirements for transfers to be accepted**. Enter `0` for a requirement you want to turn off.
+
+<Tabs>
+  <TabItem label="Minimum distance">
+    Enter the shortest distance, in kilometres, that a transfer must cover. For example, set this to `36` km to require journeys to be at least 36 km long. A shorter route won’t meet the requirement, and the customer can’t continue with the booking.
+  </TabItem>
+  <TabItem label="Minimum duration">
+    Enter the shortest trip time, in minutes. For example, set this to `30` to require journeys to last at least 30 minutes. A shorter trip won’t meet the requirement, and the customer can’t continue with the booking.
+  </TabItem>
+</Tabs>
+
+## Set a return booking discount
+
+In the **Discounts** section, enter the percentage discount for return bookings. The discount applies to the booking’s total price when the customer books a return journey.
+
+For example, a `10%` discount on a €120 booking reduces the price by €12, to €108.
+
+You can also set **Minimum price after discount**. If applying the discount would bring the price below this amount, the discount isn’t applied. For example, if the minimum is €100 and a €90 booking would become €81 after a 10% discount, the customer keeps the €90 price instead.
+
+<Aside type="tip" title="Choose a minimum carefully">
+  The minimum price protects the amount you receive: when the discounted price would fall below your minimum, the return discount is skipped.
+</Aside>
+
+## Choose how prices are rounded
+
+In **Pricing**, set **Price Rounding Decimal Places** to choose how many digits appear after the decimal point. Use `0` for whole amounts, `1` for one decimal place, or `2` for cents.
+
+Choose a **Price Rounding Strategy** to decide what happens to digits beyond the number of decimal places you selected:
+
+| Strategy | What it does | Example with 0 decimal places |
+|---|---|---|
+| `none` | Leaves the calculated price unchanged. | 9.45 → 9.45 |
+| `up` | Always rounds up to the next whole amount. | 9.01 → 10; 9.99 → 10 |
+| `half_up` | Rounds to the nearest amount; halfway values round up. | 9.4 → 9; 9.5 → 10 |
+| `down` | Always rounds down to the lower whole amount. | 9.01 → 9; 9.99 → 9 |
+| `half_down` | Rounds to the nearest amount; halfway values round down. | 9.5 → 9; 9.6 → 10 |
+
+<Aside type="note" title="Example: rounding 9.45 to one decimal place">
+  With **1** decimal place, `none` keeps the price at 9.45. The `up` and `half_up` strategies give 9.5; `down` and `half_down` give 9.4.
+</Aside>
+
+## Short-notice booking fees
+
+The **Short Notice Bookings** area also appears under **Pricing**. It has a **Fixed Fee Amount** added to short-notice bookings and a **Percent Fee Amount** calculated from the booking price, excluding extras, and added to short-notice bookings.
+
+## Save your changes
+
+1. Go to **Settings > Bookings**.
+2. Update the minimum requirements, discount, or rounding fields you want to change.
+3. Select **Save** in the top-right corner.
+
+## Related pages
+
+- [Price Lists](/docs/en/services/05-price-lists)
+- [Service Areas](/docs/en/services/04-service-areas)
+- [Payment Methods (Payments)](/docs/en/bookings/06-payments)
+- [Booking Settings](/docs/en/bookings/08-booking-settings) — reference prefixes and the booking return URL
+- [Booking Details](/docs/en/bookings/02-booking-details)

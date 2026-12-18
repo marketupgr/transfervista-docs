@@ -1,0 +1,100 @@
+---
+title: Assigning Operators
+description: Assign a driver or partner to a booking, review their commission, and understand assignment notifications.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+An **operator** is a driver on your team or a driver from an external transfer partner. Assign an operator after a booking is accepted so someone can carry out the transfer.
+
+## Choose where to assign the operator
+
+You can open the assignment dialog from any of these places:
+
+<Tabs>
+  <TabItem label="Bookings table">
+    For one booking, click **Assign** in its **Operator** column. To assign several bookings, select them and use the bulk actions.
+  </TabItem>
+  <TabItem label="Booking details">
+    Open the booking and click **Assign**.
+  </TabItem>
+  <TabItem label="Calendar">
+    Click the booking event in the calendar to open its assignment options.
+  </TabItem>
+</Tabs>
+
+## Complete the assignment
+
+All three methods open the same **Assign Operator** dialog.
+
+![Assign Operator dialog with operator and commission fields](../../../../assets/screenshots/assign.png)
+
+| Field | What it's for |
+| --- | --- |
+| **Assign to** | Choose the driver or partner operator. Their commission rate appears next to their name, for example, **JOHN (15%)**. |
+| **Commission** | The amount your company will pay this operator for the booking. It is calculated automatically from their rate and the booking total, and you can adjust it for this booking. |
+
+<Steps>
+
+1. In **Assign to**, choose the driver or partner operator. The list shows the operator's commission rate next to their name, for example, **JOHN (15%)**.
+2. Review **Commission**. TransferVista calculates it using the operator's commission rate and the booking total. You can change the amount for this booking if needed.
+3. Click **Assign** to confirm.
+
+</Steps>
+
+### Commission example
+
+If the booking total is **€200** and the operator's commission rate is **15%**, the suggested commission is **€30**.
+
+<Aside type="note" title="Commission and reports">
+  Commission is the amount your company pays the assigned driver or partner for completing the booking. Keep it accurate because it affects your [reports](/docs/en/reports/01-generating-reports).
+</Aside>
+
+## Assignment notifications
+
+![Example of an operator assignment notification email](../../../../assets/screenshots/driver-assigned-email.png)
+
+When you assign an operator, notification emails can be sent to the customer and the operator:
+
+| Recipient | What the email includes |
+| --- | --- |
+| Customer | A notice that an operator has been assigned. The booking confirmation email can show the operator's name, photo, and contact details. |
+| Operator | The assignment and relevant booking details. For an internal driver, the message goes to their linked member email; for a partner operator, it goes to the partner's contact email. |
+
+If the operator is set to accept or decline assignments, their email includes links to respond. The booking moves to **Assignment Requested** until they accept or decline. If acceptance is not required, it moves straight to **Assigned**.
+
+<Aside type="caution" title="Check email settings">
+  The assignment email template must be enabled for notifications to be sent. Review your [Email Templates](/docs/en/communications/01-email-templates). For partner operators, also check that the partner's contact email is correct.
+</Aside>
+
+## FAQs
+
+### When can I assign an operator?
+
+Assign operators to bookings in **Accepted** status. After assignment, the booking moves to **Assigned** or, when the operator must respond, **Assignment Requested**. See the [status workflow](/docs/en/bookings/04-status-workflow).
+
+### I didn't receive an assignment email. What should I check?
+
+Make sure the assignment email template is enabled. Also check that the internal driver's member email or the partner's contact email is correct.
+
+### What can the customer see after assignment?
+
+The customer's booking confirmation email can show the assigned operator's name, photo, and contact details.
+
+### Where can an internal driver view their assignments?
+
+An internal driver linked to a member account can view and manage assigned transfers in the [driver app](/docs/en/team/04-driver-app-overview).
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Booking Details" href="/docs/en/bookings/02-booking-details" />
+  <LinkCard title="Drivers & Operators" href="/docs/en/team/02-operators" />
+  <LinkCard title="Transfer Operator Partners" href="/docs/en/team/09-transfer-operator-partners" />
+  <LinkCard title="Driver App Overview" href="/docs/en/team/04-driver-app-overview" />
+  <LinkCard title="Email Templates" href="/docs/en/communications/01-email-templates" />
+  <LinkCard title="Generating Reports" href="/docs/en/reports/01-generating-reports" />
+  <LinkCard title="Status Workflow" href="/docs/en/bookings/04-status-workflow" />
+  <LinkCard title="Calendar View" href="/docs/en/bookings/03-calendar" />
+  <LinkCard title="Booking Settings" href="/docs/en/bookings/08-booking-settings" />
+</CardGrid>

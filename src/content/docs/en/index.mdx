@@ -7,12 +7,16 @@ hero:
     file: ../../../assets/transfer-vista-logo-b.png
   actions:
     - text: Read the documentation
-      link: /docs/en/getting-started/01-introduction
+      link: /docs/en/start-here/01-introduction
       icon: right-arrow
+    - text: Quick Start
+      link: /docs/en/start-here/02-quick-start
+      variant: minimal
 ---
 
 import appStoreBadge from '../../../assets/app-store-badge.svg';
 import googlePlayBadge from '../../../assets/google-play-badge.svg';
+import { Badge, LinkButton } from '@astrojs/starlight/components';
 
 <div>
   <p style="margin-bottom: 0.75rem; font-weight: 600;text-align: center;">Available everywhere you work</p>
@@ -40,3 +44,17 @@ import googlePlayBadge from '../../../assets/google-play-badge.svg';
     </a>
   </div>
 </div>
+
+<section
+  style="margin: 2rem auto 0; max-width: 48rem; padding: 1.5rem; border: 1px solid var(--sl-color-accent); border-radius: 1rem; background: linear-gradient(135deg, var(--sl-color-accent-low), var(--sl-color-bg)); text-align: center;"
+>
+  <Badge text="AI Assistants (MCP)" variant="tip" />
+  <h2 style="margin: 0.75rem 0;">Use TransferVista with your AI assistant</h2>
+  <p style="margin: 0 auto 1.25rem; max-width: 40rem;">
+    Connect ChatGPT, Claude, or Gemini to check bookings, assign drivers, create quotes and transfers, and manage
+    pricing in plain language — no technical setup required.
+  </p>
+  <LinkButton href="/docs/en/start-here/07-ai-assistants" variant="primary" icon="right-arrow">
+    Connect an AI assistant
+  </LinkButton>
+</section>

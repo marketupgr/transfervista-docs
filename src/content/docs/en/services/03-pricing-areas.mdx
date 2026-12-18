@@ -1,0 +1,147 @@
+---
+title: Pricing Areas
+description: Draw important locations on a map so you can set route prices and offer customers quick destination choices.
+---
+
+import { Aside, Badge, Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Pricing Areas are places you mark on a map—such as an airport, port, hotel district, or city center. You can use them to set prices for trips to and from those places, and to offer popular places as quick choices on your booking form.
+
+In the TransferVista dashboard, Pricing Areas are called **Areas**. Open **Catalog > Areas** to create and manage them.
+
+<CardGrid>
+  <Card title="Set prices for routes">
+    Connect Areas to your [Price Lists](/docs/en/services/05-price-lists) to set prices for trips that start or end in those locations.
+  </Card>
+  <Card title="Offer quick choices">
+    Show popular Areas in the booking form's address picker so customers can choose a destination without typing its full address.
+  </Card>
+</CardGrid>
+
+## Pricing Areas and Service Areas
+
+These settings do different jobs:
+
+<Tabs>
+  <TabItem label="Pricing Areas">
+    Mark specific places—like Athens Airport or a hotel district—for route pricing and quick customer selections. They **do not** decide where you accept bookings.
+  </TabItem>
+  <TabItem label="Service Areas">
+    Set the broader geographic boundaries where your business accepts pickups and drop-offs. Use [Service Areas](/docs/en/services/04-service-areas) to manage these boundaries.
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="A practical way to think about it">
+  A Service Area might cover the wider Athens region, while your Pricing Areas mark Athens Airport and the City Center within it. You can use those specific places to set route prices. Learn more in [Key Concepts & Glossary](/docs/en/start-here/04-key-concepts).
+</Aside>
+
+## What you can mark
+
+Pricing Areas are map zones that you draw around notable locations. When a customer's pickup or drop-off is inside a zone, TransferVista can match that place to the route rules in your [Price Lists](/docs/en/services/05-price-lists).
+
+Common examples include:
+
+- Airports, ports, and ferry terminals
+- Hotels, resorts, and other lodging districts
+- City centers and other districts
+
+## Create an Area
+
+<Steps>
+
+1. In **Catalog > Areas**, use the **Search** field above the map to find the location.
+
+2. Click **Draw Zone**.
+
+3. Click around the location on the map to place points along its boundary.
+
+4. Double-click to close and finish drawing the zone.
+
+5. Enter the Area details in the dialog, then click **Save**.
+
+</Steps>
+
+<video controls autoplay loop muted>
+  <source src="/docs/screencasts/areas.mp4" type="video/mp4" />
+</video>
+
+## Area fields
+
+When you save an Area, you can fill in these fields:
+
+| Field | What it means |
+|-------|---------------|
+| **Main text** | The main name, such as `"Athens International Airport"`. Customers see this when the Area is offered on the booking form. |
+| **Secondary text** | Extra detail to help identify the place, such as `"Eleftherios Venizelos"`. |
+| **Type** | The kind of place. Choose Airport, Port, Hotel / Lodging, or Other. This helps organize Areas and may affect how they are displayed. |
+| **Show in booking form?** | Turn this on to offer the Area as a shortcut in the booking form's address picker. Customers can select it instead of typing an address. |
+
+### Area types
+
+| Type | Examples |
+|------|----------|
+| **Airport** | International or domestic airports |
+| **Port** | Ferry terminals, cruise ports, or marinas |
+| **Hotel / Lodging** | Hotels, resorts, or vacation rental areas |
+| **Other** | Train stations, landmarks, city districts, or other notable places |
+
+## Example: price an airport transfer
+
+Create an Area for **Athens Airport** and another for **City Center**, then use your [Price List](/docs/en/services/05-price-lists) to set a **€45** flat rate for **Airport → City Center**. When the customer's pickup and drop-off are inside those Areas, TransferVista can apply the matching route price.
+
+You can set a different price for the return direction if needed; for example, **City Center → Airport** could be **€65**.
+
+## Delete an Area
+
+<Steps>
+
+1. Find the Area in the table below the map.
+
+2. Click the **Actions** menu (three dots) on its row.
+
+3. Select **Delete**, then confirm.
+
+</Steps>
+
+<Aside type="danger" title="Check its pricing rules first">
+  Deleting an Area permanently deletes the pricing rules connected to it across your Price Lists.
+</Aside>
+
+## Tips for setting up Areas
+
+### Choose clear names
+
+Use names that customers recognize and that match real places on the map. Avoid vague labels or internal codes.
+
+- <Badge text="Good" variant="success" /> `"Athens International Airport"`, `"Piraeus Port"`, `"Glyfada Beach Hotels"`
+- <Badge text="Avoid" variant="danger" /> `"Zone A"`, `"Area 1"`, or internal shorthand
+
+### Draw useful boundaries
+
+- Include the places where customers are likely to set their pickup or drop-off point.
+- For airports, include terminal access roads and drop-off curbs. Include nearby airport hotels only if they share the same rate.
+- For hotel districts, cover the full block or coastline where the properties are located.
+
+### Show popular places on the booking form
+
+Turn on **Show in booking form?** for places customers often travel to, such as major airports, ferry or cruise ports, and popular hotel districts. This gives customers a quick choice and can help avoid mistakes when placing a pin at a large venue.
+
+## Related guides
+
+<CardGrid>
+  <LinkCard
+    title="Price Lists"
+    description="Set transfer prices using your Pricing Areas."
+    href="/docs/en/services/05-price-lists"
+  />
+  <LinkCard
+    title="Service Areas"
+    description="Set the geographic boundaries where your business accepts bookings."
+    href="/docs/en/services/04-service-areas"
+  />
+  <LinkCard
+    title="Booking Form Overview"
+    description="Learn what customers see when they book with you."
+    href="/docs/en/booking-form/01-overview"
+  />
+</CardGrid>

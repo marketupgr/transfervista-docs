@@ -1,0 +1,114 @@
+---
+title: Booking Status Workflow
+description: Understand each booking status, how it changes, and who is notified.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Booking statuses show where a transfer is in its lifecycle—from payment and operator assignment to pickup and completion. Use them to see what needs attention and keep your team and customers informed.
+
+
+## Read the status progress bar
+
+On [Booking Details](/docs/en/bookings/02-booking-details), the **Booking Status** progress bar shows the booking's progress through four main stages:
+
+![Booking Status progress bar showing Accepted and Assigned complete, with Picked Up and Completed still pending](../../../../assets/screenshots/status-workflow.png)
+
+- **Blue checkmark** — the stage is complete.
+- **Grey X** — the stage is still pending.
+- **Blue connecting bar** — progress through completed stages.
+- **Grey connecting bar** — stages still ahead.
+
+The bar updates as the booking progresses. It shows **Accepted → Assigned → Picked Up → Completed**; **Pending Payment**, **Assignment Requested**, and **Cancelled** are statuses outside this four-stage progress bar.
+
+## Status definitions
+
+| Status | What it means |
+|---|---|
+| **Pending Payment** | Payment is still due before the booking can proceed. This applies when online payment or a deposit is required and has not yet been paid. |
+| **Accepted** | The booking has been received and confirmed. It is ready for an operator to be assigned. |
+| **Assignment Requested** | An operator has been asked to take the booking, and their acceptance is required. The booking waits for the operator to accept or decline. |
+| **Assigned** | An operator has been allocated to the booking. If acceptance is required, the operator has accepted; otherwise, assignment moves straight to this status. |
+| **Picked Up** | The customer has been collected and the journey is underway. |
+| **Completed** | The journey is finished. Check that any payment due on arrival has been collected. |
+| **Cancelled** | The booking has been voided and the transfer will not take place. |
+
+You can filter bookings by status from the [Bookings Overview](/docs/en/bookings/01-overview).
+
+## Typical status flow
+
+The exact path depends on the booking's payment setup and whether the operator must accept the assignment:
+
+**Pending Payment → Accepted → Assignment Requested → Assigned → Picked Up → Completed**
+
+- **Pending Payment** is skipped when no online payment or deposit is due.
+- **Assignment Requested** is skipped when the operator does not need to accept the assignment.
+- **Cancelled** can end the workflow before the booking is completed.
+
+### How a booking moves through statuses
+
+<Tabs>
+  <TabItem label="Payment and assignment">
+    - TransferVista may set **Pending Payment** when payment is required, or **Accepted** when a booking is created.
+    - Once the booking is accepted, you can assign an operator. See [Assigning Operators](/docs/en/bookings/05-assigning-operators).
+    - If the operator must accept transfers, the booking becomes **Assignment Requested**. Their assignment email includes **Accept Transfer** and **Decline Transfer** links. Accepting changes it to **Assigned**; declining rejects that assignment so you can choose another operator.
+    - If acceptance is not required, assigning the operator changes the booking directly to **Assigned**.
+  </TabItem>
+  <TabItem label="Pickup and completion">
+    <Steps>
+
+    1. The driver marks the booking **Picked Up** when they collect the customer.
+    2. The driver marks it **Completed** when the journey ends. In the driver app, **Completed** is available after **Picked Up**.
+
+    </Steps>
+
+    You can manage the booking and its status from [Booking Details](/docs/en/bookings/02-booking-details). For driver actions, see [Managing Bookings (Driver App)](/docs/en/team/06-driver-managing-bookings).
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="Use the available actions">
+The status actions depend on the booking's current state. Follow the normal sequence—**Picked Up** before **Completed** in the driver app—and use **Cancel Booking** for a booking that will not go ahead.
+</Aside>
+
+## Example journey
+
+Maria books an Athens Airport transfer for **€45** and pays a **20% deposit (€9)** online. The booking is **Accepted** once confirmed. Her company assigns Alex, and because Alex must accept assignments, the status becomes **Assignment Requested**. Alex accepts, so it changes to **Assigned**. Alex marks **Picked Up** at the airport, then **Completed** after dropping Maria off; the remaining **€36** is collected on arrival.
+
+## Notifications
+
+TransferVista can send email notifications when a booking changes status—for example, an operator assignment or a completed transfer. Which messages go to customers, managers, or operators depends on the enabled templates. Manage these in [Email Templates](/docs/en/communications/01-email-templates). For payment methods and deposits, see [Payments](/docs/en/bookings/06-payments).
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Bookings Overview"
+    href="/docs/en/bookings/01-overview"
+    description="Find bookings and filter them by status."
+  />
+  <LinkCard
+    title="Booking Details"
+    href="/docs/en/bookings/02-booking-details"
+    description="Review a booking, manage its status, and assign an operator."
+  />
+  <LinkCard
+    title="Assigning Operators"
+    href="/docs/en/bookings/05-assigning-operators"
+    description="Assign a driver or partner and understand operator acceptance."
+  />
+  <LinkCard
+    title="Payments"
+    href="/docs/en/bookings/06-payments"
+    description="Manage payment methods, deposits, and balances."
+  />
+  <LinkCard
+    title="Email Templates"
+    href="/docs/en/communications/01-email-templates"
+    description="Choose which booking notifications are sent."
+  />
+  <LinkCard
+    title="Managing Bookings (Driver App)"
+    href="/docs/en/team/06-driver-managing-bookings"
+    description="See how drivers mark pickup and completion."
+  />
+</CardGrid>

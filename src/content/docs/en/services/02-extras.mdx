@@ -1,0 +1,82 @@
+---
+title: Extras
+description: Add optional services to bookings and manage their prices, limits, and images.
+---
+
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+
+Extras are optional services customers can add to a transfer, such as a child seat or meet & greet. This page explains how to add and remove extras, set their price and per-booking limit, and see how they appear to customers.
+
+To manage them, open **Catalog** in the sidebar and select the **Extras** tab.
+
+![Extras list showing cards with image, name, per-booking limit](../../../../assets/screenshots/extras.png)
+
+## Add an extra
+
+<Steps>
+
+1. Click **New Extra** in the top right (or **Add Extra** if you have no extras yet).
+
+1. Enter the extra's name and price, set its maximum quantity per booking, and optionally add an image. See the fields below.
+
+1. Click **Save**. The extra is added to your list and becomes available on the booking form.
+
+</Steps>
+
+## Delete an extra
+
+<Steps>
+
+1. Find the extra in the list.
+
+1. Click **Delete**, then confirm.
+
+</Steps>
+
+<Aside type="note" title="Existing bookings">
+Deleting an extra does not remove it from bookings that already include it.
+</Aside>
+
+## Extra fields
+
+| Field | Description |
+| --- | --- |
+| **Name** | The name customers see, such as “Child Seat” or “Meet & Greet.” Keep it short and clear. |
+| **Price** | The amount added to the booking total when selected. Enter it in your configured currency (for example, €10). |
+| **Max per booking** | The highest quantity a customer can choose for one booking. Use 1 for a single service such as meet & greet, or a higher limit for items customers may need more than one of, such as child seats. |
+| **Image** | Optional. Drag and drop an image or click to browse. The maximum file size is 8 MB. |
+
+<Aside type="tip" title="Example setups">
+Choose the limit based on how customers use the extra. These are examples; set the price and limit that suit your service.
+
+<CardGrid>
+  <Card title="Child seat">
+    Add a clear image and set a per-booking limit that allows families to request the number of seats they need. For example, set the limit to 3 and enter your child-seat price.
+  </Card>
+  <Card title="Meet & greet">
+    Describe the service clearly, such as “Driver meets you with a name sign.” Set the limit to 1 and enter your meet & greet price.
+  </Card>
+</CardGrid>
+</Aside>
+
+## What customers see on the booking form
+
+After customers select a vehicle, the booking form shows the available extras. Each extra displays its name and price, and customers can choose a quantity up to the per-booking limit. The booking total updates when they add extras.
+
+![Extras on booking form showing image, name, price, quantity selector](../../../../assets/screenshots/extras-booking.png)
+
+An image is optional, but a clear image can help customers recognize what they are selecting. Images appear as thumbnails next to extra names.
+
+## Extras in booking details
+
+When a customer selects extras:
+
+- The selected extras appear in the booking details.
+- Their costs are included in the booking total.
+- Drivers can see which extras are included in their assignment.
+
+## Related pages
+
+- [Booking Form Overview](/docs/en/booking-form/01-overview) — learn about the customer booking form.
+- [Booking Details](/docs/en/bookings/02-booking-details) — review information saved with a booking.
+- [Price Lists](/docs/en/services/05-price-lists) — manage your transfer prices.

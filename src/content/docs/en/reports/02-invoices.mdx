@@ -1,0 +1,73 @@
+---
+title: Invoices
+description: Create invoices from reports, review their status, and view invoice PDFs.
+---
+
+import { Aside, Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Invoices let you prepare billing documents for completed transfers. This guide explains how to create an invoice from a report, check it in the invoice list, and configure the business details and signature shown on invoices.
+
+<Card title="Invoice workflow">
+  Start with a report of completed transfers, create an invoice for the relevant recipient, then check its details and open its PDF.
+</Card>
+
+## Create an invoice from a report
+
+Invoices can be created from reports for drivers and partners based on completed transfers.
+
+<Steps>
+
+1. Open **Financial Reports (Finance)** and prepare the report for the completed transfers you want to bill. See [Generating Reports](/docs/en/reports/01-generating-reports) for help with reports.
+2. From the relevant report, create an invoice for the intended recipient. Check that you have selected the right recipient and transfers before creating it.
+3. Open **Invoices** and find the new row. Check the invoice number, date, recipient, and status.
+4. Select **View** in the **PDF** column to review the invoice document.
+
+</Steps>
+
+<Aside type="tip" title="Example: invoice Athens Hotels for a month">
+  If you are billing Athens Hotels for transfers completed during May, prepare the report for that month, create the invoice for Athens Hotels, then check the recipient and date in the invoice list and review the PDF.
+</Aside>
+
+## Understand the invoice list and status
+
+The invoice list shows these columns:
+
+| Column | What it shows |
+| --- | --- |
+| **#** | Invoice number |
+| **Status** | The status displayed for the invoice |
+| **Date** | Invoice date |
+| **Invoiced To** | The recipient named on the invoice |
+| **PDF** | Use **View** to open the invoice PDF |
+| **Actions** | Additional actions for the invoice |
+
+The example screenshot shows invoice **00000008** for **Athens Hotels** with the status **Pro Forma**. Check the status shown for each invoice. The available documentation does not specify other status names or how an invoice moves between statuses, so do not assume that a Pro Forma invoice has been finalized or paid.
+
+## Configure invoice details
+
+Go to **Settings** → **Forms & Documents** and open the **Invoice** tab to configure the information displayed on invoices.
+
+<Tabs>
+  <TabItem label="Business information">
+    Add your company details in **Business Information**. This text appears at the top of the invoice. Include your company name, address, tax ID, registration number, and any other business details required for your invoices.
+  </TabItem>
+  <TabItem label="Signature image">
+    Upload a signature image to appear on invoices. The recommended image dimensions are **300 × 100 pixels**, and the maximum file size is **8 MB**.
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Check your invoice details">
+  Requirements for invoices vary by location. Confirm that your business information and invoice documents meet the requirements that apply to your company.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Generating Reports" href="/docs/en/reports/01-generating-reports" description="Prepare reports for completed transfers." />
+  <LinkCard title="Payments" href="/docs/en/bookings/06-payments" description="Review payment information for bookings." />
+  <LinkCard title="Booking Partners" href="/docs/en/team/08-booking-partners" description="Manage partners who send bookings to your business." />
+  <LinkCard title="Transfer Operator Partners" href="/docs/en/team/09-transfer-operator-partners" description="Manage partner operators who provide transfer services." />
+  <LinkCard title="Vouchers" href="/docs/en/bookings/07-vouchers" description="Generate and manage booking vouchers." />
+  <LinkCard title="Branding" href="/docs/en/booking-form/04-branding" description="Configure your booking form branding." />
+  <LinkCard title="Business Settings" href="/docs/en/start-here/05-business-settings" description="Configure your business information." />
+</CardGrid>

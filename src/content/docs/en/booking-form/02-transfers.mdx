@@ -1,0 +1,81 @@
+---
+title: Transfer Booking Flow
+description: See how customers book a transfer, choose a vehicle, add extras, and complete payment.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+This guide walks through the steps a customer takes to book a transfer on your booking form. The options and prices they see depend on your vehicles, service areas, price lists, extras, and payment settings.
+
+## How customers book a transfer
+
+<Steps>
+
+1. **Open your booking form.** Customers can use the link to your booking form or open it from your website.
+
+2. **Choose the pickup and destination.** Enter an address in **From** and **To**, then select a matching suggestion. Both addresses must be inside your [Service Areas](/docs/en/services/04-service-areas).
+
+   For example, a customer can book from **Athens Airport** to **Syntagma Square, Athens** if both locations are within your service areas.
+
+   ![Transfer quote form with From and To fields](../../../../assets/screenshots/quick-start/booking-quote-form.png)
+
+3. **Choose whether it is a return trip.** Turn on the return-trip option for a journey back to the pickup location. Enter the return pickup date and time when the form asks for them.
+
+4. **Set the pickup time and group size.** Choose the pickup date and time, then adjust the number of passengers and luggage pieces. Click **Continue**.
+
+5. **Select a vehicle.** Customers see vehicles available for their route and group size, with the price calculated from your [Price Lists](/docs/en/services/05-price-lists). They choose the option that suits them and continue.
+
+6. **Choose any extras.** Customers can add optional items or services you offer, such as child seats or meet-and-greet. The total updates to include selected extras.
+
+   ![Optional extras shown during a booking](../../../../assets/screenshots/extras-booking.png)
+
+7. **Enter customer details.** The customer fills in the requested contact details. If the pickup is recognized as an airport, a **Flight number** field appears and is required.
+
+   ![Customer details in the transfer booking form](../../../../assets/screenshots/quick-start/booking-form.png)
+
+8. **Accept your terms and continue.** The customer must accept the terms shown on the form before moving on.
+
+9. **Complete the payment step, if shown.** The customer follows the payment options enabled for your business. See [Payment options](#payment-options) below.
+
+10. **See the confirmation.** After completing the booking flow, the customer sees a confirmation page with a booking reference. They can use this reference if they contact you about the booking.
+
+</Steps>
+
+## Payment options
+
+The options at checkout depend on which payment methods you enabled in **Settings > Bookings**. You can offer one or more of these:
+
+<Tabs>
+  <TabItem label="Pay on Arrival">
+    The customer pays the full amount on arrival. There is no online payment in the booking flow.
+  </TabItem>
+  <TabItem label="Online Payment">
+    The customer pays the full amount online during booking.
+  </TabItem>
+  <TabItem label="Pay on Arrival with Deposit">
+    The customer pays the configured deposit online and pays the remaining balance on arrival.
+  </TabItem>
+</Tabs>
+
+![Payment methods configured for bookings](../../../../assets/screenshots/payment-methods.png)
+
+Online payments and deposits require a connected Stripe account. For setup and details about payment methods, see [Payments](/docs/en/bookings/06-payments).
+
+## If a customer gets stuck
+
+<Aside type="tip" title="No address suggestions">
+  Check that the pickup and destination are inside your [Service Areas](/docs/en/services/04-service-areas). Locations outside those areas cannot be selected for a transfer.
+</Aside>
+
+<Aside type="note" title="A vehicle or price is missing">
+  Check that the vehicle has a matching price-list rule for the route and pickup time. Also check that its passenger and luggage capacity suits the customer's group. See [Price Lists](/docs/en/services/05-price-lists).
+</Aside>
+
+For more help, see [Troubleshooting & FAQ](/docs/en/start-here/06-troubleshooting).
+
+## Related pages
+
+- [Booking Form Overview](/docs/en/booking-form/01-overview) — understand the booking form and its setup.
+- [Tour Booking Flow](/docs/en/booking-form/03-tours) — see how customers book tours.
+- [Extras](/docs/en/services/02-extras) — set up optional add-ons.
+- [Branding](/docs/en/booking-form/04-branding) — customize the booking form for your business.

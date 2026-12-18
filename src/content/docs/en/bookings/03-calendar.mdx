@@ -1,0 +1,130 @@
+---
+title: Calendar View
+description: View bookings by week, month, or day, and create or reschedule them from the calendar.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+The Calendar helps you review bookings by pickup date and time, check which bookings still need a
+driver, and create or reschedule bookings.
+
+Open **Bookings** in the sidebar. The Bookings area has four tabs at the top: **Transfers**, **Tours**,
+**Groups**, and **Calendar**. Select **Calendar**.
+
+## Calendar views
+
+Use the view selector to choose the calendar layout that suits your planning.
+
+<Tabs>
+  <TabItem label="Month">
+    The month grid shows the number of bookings on each day, a progress bar, and the assignment
+    status. Red text such as **1 need a driver** or **5 need a driver** means some bookings are
+    unassigned. A green check and **All assigned** means every booking for that day has a driver.
+    The current day is marked with a blue circle.
+
+    ![Month calendar showing booking counts and assignment status](../../../../assets/screenshots/calendar.png)
+  </TabItem>
+  <TabItem label="Week">
+    See seven day columns with an hourly time grid. Bookings appear as colored blocks, and the
+    current day is highlighted. Use this view to check how bookings are spaced across the week.
+
+    ![Week calendar with seven days and hourly booking blocks](../../../../assets/screenshots/calendar-week.png)
+  </TabItem>
+  <TabItem label="Day">
+    See one day at a time in an hourly timeline. A red line marks the current time, helping you
+    compare the schedule with the day in progress.
+  </TabItem>
+</Tabs>
+
+## Move around the calendar
+
+The toolbar lets you move between dates and change the calendar layout.
+
+<Steps>
+
+1. Select **Today** to return to the current date.
+2. Select the previous or next arrow to move back or forward. The amount of time changes with your
+   selected view.
+3. Check the month and year heading (for example, **December 2026**) to see where you are.
+4. Choose **Month**, **Week**, or **Day** from the view selector.
+5. To go to a particular date, select the date shown in the date picker (for example, `12/18/2026`)
+   and choose the date you want.
+
+</Steps>
+
+![Calendar week view with rescheduling action](../../../../assets/screenshots/calendar-event-rescheduling.gif)
+
+## Work with bookings
+
+### Review a day's bookings
+
+In **Month** view, select a day with bookings to open its day summary.
+
+<Steps>
+
+1. Check the weekday and date heading, total number of bookings, and how many still need a driver.
+2. Scroll the booking list to review each booking's time, reference (such as `TRF-349`), assignment
+   status, passenger count, and route when one is shown.
+3. Select a booking row to open its details page, or select **+ New** to start a booking for that day.
+4. Select **X** to close the day summary.
+
+</Steps>
+
+![Day summary with booking totals, a New button, and a scrollable booking list](../../../../assets/screenshots/calendar-day-list.png)
+
+### Open a booking or assign a driver
+
+Select a booking on the calendar to open its summary card. It shows the booking reference, vehicle,
+pickup location, destination, and time.
+
+<Steps>
+
+1. Select **Assign** to assign a driver. For the full process, see
+   [Assigning Operators](/docs/en/bookings/05-assigning-operators).
+2. Select **View** to open [Booking Details](/docs/en/bookings/02-booking-details), where you can review
+   and update the booking.
+
+</Steps>
+
+### Create a booking
+
+The Calendar starts a booking with its pickup date and time filled in.
+
+<Steps>
+
+1. In **Month** view, select the day you want, then select **+ New** in the day summary.
+2. In **Week** or **Day** view, select an empty time slot.
+3. Complete the booking form and save the booking.
+
+</Steps>
+
+### Reschedule a booking
+
+<Steps>
+
+1. Where supported, drag the booking to the new date or time.
+2. Alternatively, open the booking and select **View**.
+3. In [Booking Details](/docs/en/bookings/02-booking-details), change the pickup date or time and save
+   your changes.
+
+</Steps>
+
+<Aside type="tip">
+  Check for bookings marked as needing a driver before the day begins. See
+  [Assigning Operators](/docs/en/bookings/05-assigning-operators) for help with assignments.
+</Aside>
+
+## Tips
+
+- Use **Month** view to spot busy days and plan ahead.
+- Use **Week** view to compare booking times across several days.
+- Check the assignment status when reviewing a day so you can follow up on bookings that need a driver.
+- For help understanding booking statuses, see [Status Workflow](/docs/en/bookings/04-status-workflow).
+
+## Related pages
+
+- [Bookings Overview](/docs/en/bookings/01-overview) — Find and manage bookings.
+- [Booking Details](/docs/en/bookings/02-booking-details) — Review and update an individual booking.
+- [Status Workflow](/docs/en/bookings/04-status-workflow) — Understand booking statuses.
+- [Assigning Operators](/docs/en/bookings/05-assigning-operators) — Assign drivers to bookings.
+- [Payments](/docs/en/bookings/06-payments) — Review booking payments.

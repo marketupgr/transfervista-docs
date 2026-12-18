@@ -1,0 +1,52 @@
+---
+title: Driver Permissions
+description: Choose whether users with the Driver role can see booking prices and commission.
+---
+
+import { Aside, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use **Settings > Permissions** to choose whether drivers can see the total booking price and commission. These settings apply to every user with the **Driver** role.
+
+![Settings > Permissions showing the driver visibility options](../../../../assets/screenshots/settings-permissions.png)
+
+## Choose what drivers can see
+
+<Tabs>
+  <TabItem label="Total booking price">
+    **Drivers can see the total booking price** controls whether drivers can see a booking's total price.
+
+    Turn it on to show the total booking price. Turn it off to hide it.
+  </TabItem>
+  <TabItem label="Commission">
+    **Drivers can see commission** controls whether drivers can see commission.
+
+    Turn it on to show commission. Turn it off to hide it.
+  </TabItem>
+</Tabs>
+
+<Aside type="caution" title="These settings apply to all drivers">
+The permissions are shared by all users with the **Driver** role. For example, if you want freelance drivers not to see commission, turn off **Drivers can see commission**—but that hides commission from every Driver-role user, not only freelance drivers.
+</Aside>
+
+## Update and save permissions
+
+<Steps>
+
+1. In the sidebar, open **Settings > Permissions**.
+2. Set **Drivers can see the total booking price** and **Drivers can see commission** as needed.
+3. Click **Save** to apply your changes.
+
+</Steps>
+
+<Aside type="note" title="Drivers see only their own assignments">
+Users with the Driver role are limited to their own assignments. Learn more about [viewing assignments in the driver app](/docs/en/team/05-driver-assignments).
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard title="Team Members & Roles" href="/docs/en/team/01-members" />
+  <LinkCard title="Drivers & Operators" href="/docs/en/team/02-operators" />
+  <LinkCard title="Driver App Overview" href="/docs/en/team/04-driver-app-overview" />
+  <LinkCard title="Viewing Assignments (Driver App)" href="/docs/en/team/05-driver-assignments" />
+</CardGrid>

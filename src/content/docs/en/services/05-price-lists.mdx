@@ -1,0 +1,259 @@
+---
+title: Price Lists
+description: Set transfer prices by route, distance, or passenger, then add time-based or seasonal surcharges and discounts with Price Adjustments.
+sidebar:
+    badge:
+        text: Required Setup
+        variant: caution
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Price Lists define the base prices customers pay for transfers. You can price trips by route, distance, or passenger range, then use **Price Adjustments** to add time-based or seasonal surcharges and discounts without duplicating your base rules.
+
+To open pricing, go to **Catalog** in the sidebar and select **Price List**.
+
+![Price List with passenger and per-person price columns and the Price Adjustments tab](../../../../assets/screenshots/price-list.png)
+
+<Aside type="caution" title="Pricing is required">
+Every vehicle needs a matching pricing rule to appear on the booking form. The rule must cover the selected route or distance, passenger range when applicable, and pickup time.
+</Aside>
+
+## Choose a pricing approach
+
+The **New Entries** menu offers **Add Prices by Route**, **Add Prices by KM**, and **Add Prices by Person**. Choose the method that matches how you charge.
+
+<Tabs>
+  <TabItem label="Route">
+    Set a price for a specific origin and destination. For a route, you can choose **Flat rate**, **Per km**, or **Per person**.
+
+    **Example:** Athens Airport → City Center at a **€45 flat rate**.
+
+    Use **Reverse** to add the return direction at the same price.
+  </TabItem>
+  <TabItem label="By KM">
+    Set prices by distance without specifying an origin and destination. A distance range can have a **KM Start**, **KM End**, **KM Rate**, and **Flat Rate** (the base amount added to the distance price).
+
+    **Example:** €5 base + 25 km × €1.50/km = **€42.50**.
+
+    Use **Add prices by KM** to add another distance range.
+  </TabItem>
+  <TabItem label="By Person">
+    Set a price for passenger-number bands. Each band has its own **Start** and **End** passenger count, **Flat Rate**, and **Per Person** amount. See [Add prices by person](#add-prices-by-person) for the fields and an example.
+  </TabItem>
+  <TabItem label="Route + KM">
+    Choose a specific route, then define a base amount and per-kilometer rate for distance ranges on that route. This is useful when your price depends on both the route and how far along it the trip goes.
+
+    **Example:** Athens Airport → Thessaloniki City = **€50 base + €1.50/km**.
+  </TabItem>
+  <TabItem label="By pickup time">
+    You can make separate base-price rules for different pickup-time windows when you need a completely different rate at those times. For example, set a Sedan's airport-to-city rate to **€45 from 06:00–22:00** and **€55 from 22:00–06:00**.
+
+    For a night or seasonal surcharge on top of one base rate, **Price Adjustments** are often simpler. See [Price Adjustments](#price-adjustments) for a €45 route with a night adjustment from 23:00–07:00.
+  </TabItem>
+</Tabs>
+
+## Price Adjustments
+
+The **Price Adjustments** tab sits next to the **Price List** tab in **Catalog > Price List**. Adjustments add a fixed amount or percentage on top of your base price list during a date range, a time window, or both. They can apply to **All groups** or to one price group, such as **Mini Van**.
+
+This is a simple way to manage night pricing or seasonal changes centrally instead of copying and maintaining many versions of your base price rules. Adjustments can be enabled or disabled, and can be set as promotional discounts instead of surcharges.
+
+![Price Adjustments list showing adjustment names, enabled status, price groups, and date and time windows](../../../../assets/screenshots/price-adjustments.png)
+
+The adjustment list includes:
+
+| Field | What it shows |
+|---|---|
+| **Name** | The adjustment's name, such as “Night Times” or “Winter”. |
+| **Is Enabled** | Whether the adjustment is enabled. |
+| **Price Group** | All groups or the specific group the adjustment applies to. |
+| **Start Date** | First date the adjustment applies, if set. |
+| **End Date** | Last date the adjustment applies, if set. |
+| **Start Time** | Start of the daily time window, if set. |
+| **End Time** | End of the daily time window, if set. |
+| **Fixed Adjustment** | The fixed amount added to the base price, or applied as a discount when promotional. |
+| **Percentage Adjustment** | The percentage added to the base price, or applied as a discount when promotional. |
+| **Is Promotional** | Whether the adjustment is applied as a discount instead of a surcharge. |
+
+### Create an adjustment
+
+Select **New Adjustment** to open the Adjustment form.
+
+![Adjustment form with enabled and promotional options, price group, date and time windows, and fixed or percentage amounts](../../../../assets/screenshots/price-adjustment-form.png)
+
+<Steps>
+
+1. Choose whether the adjustment is **Enabled**. Disabled adjustments do not apply.
+1. Add a **Name** so you can recognize the adjustment, such as “Night Times” or “Winter”.
+1. Choose a **Price Group**: **All groups** or a specific group, such as **Mini Van**.
+1. Set **Start Date** and **End Date** for a seasonal or date-limited adjustment. Set **Start Time** and **End Time** for a daily window, such as night hours.
+1. Enter a **Percentage Adjustment** or **Fixed Adjustment**, depending on how you want to change the base price.
+1. Turn on **Promotional** if this should be a discount instead of a surcharge. The form explains: “When enabled, the adjustment is applied as a discount instead of a surcharge.”
+1. Select **Save**.
+
+</Steps>
+
+### Night pricing example
+
+Suppose your base **Airport → City** price is **€45**. Create an enabled adjustment named **Night Times**, set **Price Group** to **All groups**, and set **Start Time** to **23:00** and **End Time** to **07:00**. Add dates if the night pricing should only apply during a season.
+
+<Tabs>
+  <TabItem label="Percentage surcharge">
+    Enter **10** for **Percentage Adjustment**. During the night window, the 10% surcharge changes the €45 base price to **€49.50**.
+  </TabItem>
+  <TabItem label="Fixed surcharge">
+    As an alternative, enter **€5** for **Fixed Adjustment**. During the night window, the fixed surcharge changes the €45 base price to **€50**.
+  </TabItem>
+  <TabItem label="Promotional discount">
+    Turn on **Promotional** to apply the adjustment as a discount instead of a surcharge. You can use a fixed or percentage adjustment for a promotion, and limit it to the relevant group, dates, or times.
+  </TabItem>
+</Tabs>
+
+## Add prices
+
+<Steps>
+
+1. Select **New Entries** in the top-right corner, then choose **Add Prices by Route**, **Add Prices by KM**, or **Add Prices by Person**.
+1. Set the shared details:
+   - **Group**: An optional label to organize rules, such as “Sedan Day”.
+   - **Vehicle**: The vehicle this price applies to.
+   - **From** and **To**: The pickup-time range when the rule applies, such as 00:00–23:59 for all day.
+1. For **Add Prices by Route**, select the origin and destination Areas, then choose **Flat rate**, **Per km**, or **Per person**. Use **Reverse** to add the return route at the same price, or **Add Route** to add more origin/destination pairs with the same settings. For route-and-distance pricing, set up KM ranges with a base amount and per-kilometer rate.
+1. For **Add Prices by KM**, set each distance range using **KM Start**, **KM End**, **KM Rate**, and **Flat Rate**. Select **Add prices by KM** to add another range.
+1. For **Add Prices by Person**, enter one or more passenger bands. See the example below.
+1. Select **Save**.
+
+</Steps>
+
+### Add prices by route
+
+In **New Entries > Add Prices by Route**, use the shared **Group**, **Vehicle**, and pickup-time **From** and **To** settings described above. Select an **Origin** and **Destination** Area, then choose **Flat rate**, **Per km**, or **Per person**. Enter the price for a flat rate, or the relevant rate field(s) for per-kilometer or per-person pricing. Turn on **Reverse** to create the return route at the same price. Select **Add Route** to add more origin/destination pairs with the same group, vehicle, and time settings, then select **Save**.
+
+![Add Prices by Route form with group, vehicle, pickup times, origin and destination, pricing options, Reverse, and Add Route](../../../../assets/screenshots/price-list-by-route.png)
+
+For example, set **Airport → City** to a **€45 flat rate** and turn on **Reverse** to create **City → Airport** at the same price.
+
+### Add prices by KM
+
+In **New Entries > Add Prices by KM**, use the shared **Group**, **Vehicle**, and pickup-time **From** and **To** settings described above. Each distance band has **KM Start**, **KM End**, **KM Rate**, and **Flat Rate** fields. Select **+ Add prices by km** to add more distance ranges, then select **Save**.
+
+![Add Prices by KM form with group, vehicle, pickup times, KM Start, KM End, KM Rate, Flat Rate, and Add prices by km](../../../../assets/screenshots/price-list-by-km.png)
+
+For example, set **0–10 km** to **€1/km** plus a **€10 flat amount**, then add a **10–20 km** band at **€0.90/km**.
+
+### Add prices by person
+
+In **Add Prices by Person**, enter the **Group**, **Vehicle**, pickup-time **From** and **To**, passenger-range **Start** and **End**, **Flat Rate**, and **Per Person** amount. Select **+ Add prices by person** to add another passenger band, then select **Save**.
+
+![Add Price Entries by Person form with vehicle, pickup times, passenger range, flat rate, per-person amount, and add-band button](../../../../assets/screenshots/price-list-by-person.png)
+
+For example, set one band for **1–3 passengers** with its own Flat Rate and Per Person amounts. Add another band for **4–7 passengers** with the amounts that suit that group. A **€0 flat rate** and **€20 per person** means **2 passengers pay €40**.
+
+## Price list fields
+
+The Price List table shows the rules and amounts you have configured:
+
+| Field | What it means |
+|---|---|
+| **Group** | Label for organizing related rules. |
+| **Vehicle** | Vehicle type the rule applies to. |
+| **Time** | Pickup-time range when the rule applies. |
+| **Route** | Origin and destination Areas; optional for KM-based and by-person rules. |
+| **KM** | Distance range for a KM-based price. |
+| **Passengers** | Passenger range for a by-person price. |
+| **EUR/km** | Price per kilometer. |
+| **EUR/person** | Per-person amount. |
+| **EUR flat** | Flat or base amount. |
+| **Discount** | Optional discount percentage for the rule. |
+
+For route-based prices, the route is made from two [Pricing Areas](/docs/en/services/03-pricing-areas). Manage your available vehicle types and customer add-ons on the [Vehicles](/docs/en/services/01-vehicles) and [Extras](/docs/en/services/02-extras) pages.
+
+## Manage rules in bulk
+
+Use the table's **Filters** button to narrow the rules by vehicle, time range, origin or destination Area, or group. This helps when reviewing a specific part of your pricing.
+
+To apply a bulk action:
+
+<Steps>
+
+1. Select the checkboxes beside the rules you want to change.
+1. Select **Actions** in the toolbar.
+1. Choose the action. Available actions include deleting selected rules, applying discounts, and changing prices.
+
+</Steps>
+
+## Base and partner price lists
+
+- **Base Price List** is the default pricing for direct bookings through your booking form.
+- **Partner Price Lists** let you maintain separate prices for [Booking Partners](/docs/en/team/08-booking-partners), such as wholesale or discounted rates.
+
+To create a partner price list, select **Partner Price List** next to the price list selector. It copies the current base price list, which you can then adjust for that partner. Partner price lists can also add commission on top of base price list prices; commission rates are configured per price list group in the partner's settings.
+
+<Aside type="tip" title="Groups help with partner commission">
+Use clear group names to organize your rules. Price list groups are also used when applying commission rules for booking partners.
+</Aside>
+
+## Pricing examples
+
+### Fixed prices for an airport route
+
+| Vehicle | Pickup time | Route | Price |
+|---|---|---|---:|
+| Sedan | 00:00–23:59 | Airport → City | €45 |
+| Sedan | 00:00–23:59 | City → Airport | €45 |
+| Van | 00:00–23:59 | Airport → City | €65 |
+| Van | 00:00–23:59 | City → Airport | €65 |
+
+Use **Reverse** when adding a route if the return trip should have the same price.
+
+### Day and night prices
+
+Keep one **€45** Airport → City base price, then add a night adjustment for **23:00–07:00**:
+
+| Base price | Night adjustment | Final night price |
+|---:|---:|---:|
+| €45 | 10% surcharge | €49.50 |
+| €45 | €5 fixed surcharge | €50 |
+
+Use separate pickup-time price rules instead when you need a completely different base rate during a time window. For night and seasonal surcharges on one base price, adjustments are often simpler.
+
+### Price by distance
+
+For a Taxi with a base amount of **€5** and a rate of **€1.50/km**, a 25 km trip costs:
+
+**€5 + (25 × €1.50) = €42.50**
+
+### Different rates by distance range
+
+| Vehicle | Distance range | Rate | Flat amount |
+|---|---:|---:|---:|
+| Sedan | 0–20 km | €2.00/km | €10 |
+| Sedan | 20–50 km | €1.50/km | €50 |
+| Sedan | 50–100 km | €1.00/km | €95 |
+
+Examples using the matching range:
+
+- 15 km: €10 + (15 × €2.00) = **€40**
+- 35 km: €50 + (35 × €1.50) = **€102.50**
+- 75 km: €95 + (75 × €1.00) = **€170**
+
+## Tips for reliable pricing
+
+- **Cover both directions:** Add both directions for common routes, or use **Reverse** when the return price is the same.
+- **Check time coverage:** If you use time-based rates or adjustments, make sure their windows cover the pickup times you want to offer.
+- **Check every distance range:** For KM pricing, ensure the trip distance falls within a defined range.
+- **Use groups consistently:** Clear group names make rules easier to find and help keep partner commission settings organized.
+- **Centralize seasonal and night changes:** Use adjustments when you want to change many base prices for the same dates or times.
+- **Test the booking form:** Try different pickup and drop-off Areas and times, confirm the expected vehicles appear, and check that the displayed prices match your rules.
+
+<Aside type="note" title="A vehicle is missing from the booking form?">
+Check that the vehicle has a rule matching the selected route or distance, passenger range when applicable, and pickup time. A vehicle is shown only when a matching pricing rule exists.
+</Aside>
+
+## Related pages
+
+- [Pricing Areas](/docs/en/services/03-pricing-areas)
+- [Extras](/docs/en/services/02-extras)
+- [Booking Partners](/docs/en/team/08-booking-partners)
+- [Pricing & Booking Rules](/docs/en/services/06-pricing-rules)

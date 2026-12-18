@@ -1,0 +1,222 @@
+---
+title: Base API (Accounts & Login)
+description: Use the Base API to sign in, manage your account session, and register devices for push notifications.
+---
+
+import { Aside, LinkButton, Steps } from '@astrojs/starlight/components';
+
+The **Base API** handles account-level tasks: signing in with a password or magic link, viewing the current user, signing out, and registering a device for push notifications. Use it to authenticate before making requests to the [Organization API](/docs/en/api/03-organization-api).
+
+The Base URL is `https://reserve-transfer.com/api/json`. See the [OpenAPI specification](https://reserve-transfer.com/api/json/open_api) for the full request and response schemas.
+
+<LinkButton href="https://reserve-transfer.com/api/json/swaggerui#/">Open Base API in Swagger UI</LinkButton>
+
+![Swagger UI for the Base API](../../../../assets/screenshots/api-swagger-base.png)
+
+## Authentication
+
+The API uses a bearer JWT (a signed access token) to identify you. Sign in through one of the login endpoints, then send the JWT in the `Authorization` header on authenticated requests.
+
+<Steps>
+1. Sign in with your email and password or request a magic link. Use the JWT issued by the sign-in flow for the following requests.
+2. Send the token in this header:
+
+   ```text
+   Authorization: Bearer <token>
+   ```
+
+3. In Swagger UI, select **Authorize**, paste the token, and confirm. Swagger UI will use it for authenticated requests.
+</Steps>
+
+<Aside type="caution" title="Keep your token secret">
+Treat the JWT like a password. Do not share it or place it in a URL, and remove it from Swagger UI when you finish testing.
+</Aside>
+
+## Endpoints
+
+| Method | Endpoint | What it does |
+| --- | --- | --- |
+| `POST` | `/users/login/password` | Sign in with an email address and password. |
+| `GET` | `/users/login/send-magic-link?email=...` | Send a sign-in magic link to an email address. |
+| `POST` | `/users/login/magic-link` | Sign in with the token from a magic link. |
+| `GET` | `/users/me` | Get the currently authenticated user's details. |
+| `POST` | `/users/logout` | Revoke the current authentication token. |
+| `POST` | `/users/register-device` | Register an FCM token for push notifications. |
+
+## Sign in with email and password
+
+Send the email and password as attributes of a `user` resource. `remember_me` is optional. Add `include=user_orgs` if you also want the user's organization memberships in the response.
+
+```bash
+curl --request POST \
+  --url 'https://reserve-transfer.com/api/json/users/login/password?include=user_orgs' \
+  --header 'Accept: application/vnd.api+json' \
+  --header 'Content-Type: application/vnd.api+json' \
+  --data '{
+    "data": {
+      "type": "user",
+      "attributes": {
+        "email": "alex@example.com",
+        "password": "your-password",
+        "remember_me": true
+      }
+    }
+  }'
+```
+
+The response contains the user in `data`. When you request `include=user_orgs`, it can also contain organization memberships in `included`; `meta` may contain additional response information. A successful sign-in establishes authentication. Use the JWT issued by the login flow in the `Authorization` header for authenticated requests.
+
+```json
+{
+  "data": {
+    "type": "user",
+    "id": "123",
+    "attributes": {
+      "email": "alex@example.com",
+      "display_name": "Alex Morgan",
+      "preferred_lang": "en"
+    },
+    "relationships": {
+      "user_orgs": {
+        "data": [
+          {
+            "type": "user_org",
+            "id": "456"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "user_org",
+      "id": "456",
+      "attributes": {
+        "org_id": "550e8400-e29b-41d4-a716-446655440000",
+        "org_name": "Athens Transfers",
+        "org_slug": "athens-transfers",
+        "role": "manager"
+      }
+    }
+  ],
+  "meta": {}
+}
+```
+
+## Sign in with a magic link
+
+<Steps>
+1. Request a magic link for the user's email address. The endpoint returns a boolean indicating whether the request succeeded.
+
+   ```bash
+   curl --get \
+     --url 'https://reserve-transfer.com/api/json/users/login/send-magic-link' \
+     --data-urlencode 'email=alex@example.com' \
+     --header 'Accept: application/vnd.api+json'
+   ```
+
+2. After receiving the link, send its token to the login endpoint. `remember_me` is optional. You can also add `?include=user_orgs` to the URL if you need organization memberships in the response.
+
+   ```bash
+   curl --request POST \
+     --url 'https://reserve-transfer.com/api/json/users/login/magic-link' \
+     --header 'Accept: application/vnd.api+json' \
+     --header 'Content-Type: application/vnd.api+json' \
+     --data '{
+       "data": {
+         "type": "user",
+         "attributes": {
+           "token": "magic-link-token",
+           "remember_me": true
+         }
+       }
+     }'
+   ```
+</Steps>
+
+## Get your profile and organizations
+
+Use `/users/me` to retrieve the authenticated user's details. The `fields[user]` parameter limits the returned user fields; `include=user_orgs` asks for the related organization memberships as well.
+
+```bash
+curl --get \
+  --url 'https://reserve-transfer.com/api/json/users/me' \
+  --data-urlencode 'include=user_orgs' \
+  --data-urlencode 'fields[user]=email,display_name,user_orgs' \
+  --header 'Accept: application/vnd.api+json' \
+  --header 'Authorization: Bearer YOUR_JWT'
+```
+
+Read each included `user_org` record's `org_slug` to identify the organization's subdomain, and use that organization when making requests to the [Organization API](/docs/en/api/03-organization-api).
+
+## Sign out
+
+Send a `POST` request to `/users/logout` to revoke the current authentication token. The request body is optional; when provided, it can contain the token to revoke.
+
+```bash
+curl --request POST \
+  --url 'https://reserve-transfer.com/api/json/users/logout' \
+  --header 'Accept: application/vnd.api+json' \
+  --header 'Content-Type: application/vnd.api+json' \
+  --header 'Authorization: Bearer YOUR_JWT' \
+  --data '{
+    "data": {
+      "token": "YOUR_JWT"
+    }
+  }'
+```
+
+## Register a device for push notifications
+
+Send the device's Firebase Cloud Messaging (FCM) token in an `fcm_token` resource. The response contains the registered `fcm_token` resource.
+
+```bash
+curl --request POST \
+  --url 'https://reserve-transfer.com/api/json/users/register-device' \
+  --header 'Accept: application/vnd.api+json' \
+  --header 'Content-Type: application/vnd.api+json' \
+  --header 'Authorization: Bearer YOUR_JWT' \
+  --data '{
+    "data": {
+      "type": "fcm_token",
+      "attributes": {
+        "token": "your-fcm-token"
+      }
+    }
+  }'
+```
+
+## JSON:API format and query parameters
+
+Requests and responses use the media type `application/vnd.api+json`. A typical request wraps a resource in `data`, with a `type` and `attributes`. Responses contain `data` and may also contain `included` related records and `meta` information.
+
+- `include=user_orgs` requests related organization membership records. Each `user_org` can include `org_id`, `org_name`, `org_slug`, and `role`.
+- `fields[resource]=...` limits the fields returned for a resource. For example, `fields[user]=email,display_name,user_orgs` selects those user fields.
+- `filter`, `sort`, and `page` parameters are available on endpoints that support them. Check the OpenAPI specification for each endpoint's supported parameters.
+
+## Errors
+
+When a request fails, the response includes an `errors` array. Each error can provide a code, unique ID, HTTP status, short title, and detail. Check the HTTP status code and the error details to understand what needs to change.
+
+```json
+{
+  "errors": [
+    {
+      "code": "forbidden",
+      "id": "...",
+      "status": "403",
+      "title": "Forbidden",
+      "detail": "forbidden"
+    }
+  ],
+  "jsonapi": {
+    "version": "1.0"
+  }
+}
+```
+
+## Related pages
+
+- [API overview](/docs/en/api/01-overview) — choose the API that fits your request.
+- [Organization API](/docs/en/api/03-organization-api) — work with organization-specific data.
+- [OpenAPI specification](https://reserve-transfer.com/api/json/open_api) — review the full endpoint schemas.

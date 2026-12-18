@@ -1,0 +1,85 @@
+---
+title: Embed Booking Forms and Tours on Your Website
+description: Find your TransferVista embed code, add it to your website, and test the booking experience.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Add a TransferVista booking form or tours display to your own website by copying the HTML provided in your admin account. This guide shows where to find each embed option, where to paste it, and what to test before you share the page.
+
+<Aside type="note" title="Tours availability">
+  Tours are an optional add-on. Make sure Tours is activated in your TransferVista plan before setting up a tours embed.
+</Aside>
+
+## Find your embed code
+
+The booking form widget and tours displays have separate embed options:
+
+<Steps>
+
+1. Sign in to your TransferVista admin panel and open **Settings > Forms & Documents**.
+
+2. To embed the booking form, open the **Code** tab. It provides the HTML snippet for your website.
+
+3. To embed tours, open the **Tours** tab. Find the **Tours Listing** and **Tours Slider** sections.
+
+</Steps>
+
+![Tours embed options in TransferVista](../../../../assets/embed-form-for-tour-booking.png)
+
+## Choose what to embed
+
+<Tabs>
+  <TabItem label="Booking form">
+    Use the HTML snippet in **Settings > Forms & Documents > Code** to add the TransferVista booking form to your website. Copy the snippet shown in your admin account; you do not need to write the embed code yourself.
+  </TabItem>
+  <TabItem label="Tours Listing">
+    Choose **Tours Listing** for a full tour catalog. It displays tours in a responsive grid with images, prices, and **Book Now** buttons. Visitors can sort tours and filter by location, activity type, or category.
+
+    Sorting options include **Default**, **Price**, and **Duration**, among others.
+  </TabItem>
+  <TabItem label="Tours Slider">
+    Choose **Tours Slider** to show tours in a carousel. It works well on a homepage or in a promotional section.
+  </TabItem>
+</Tabs>
+
+<Aside type="tip" title="Copy the full tours code">
+  Each tours section has a code box with ready-to-use HTML, usually two lines. Click in the box to select the code, then copy both lines completely. The listing and slider have separate code.
+</Aside>
+
+## Add the embed to your website
+
+<Steps>
+
+1. In TransferVista, copy the complete code for the booking form, listing, or slider you want to add.
+
+2. Open your website editor, such as WordPress, Wix, or Squarespace, and edit the page where the embed should appear.
+
+3. Add an **HTML**, **Embed**, or **Custom Code** block in the desired position. In a basic HTML editor, paste the code into the page markup where you want the widget to display.
+
+4. Paste the code without changing it, then save and publish the page.
+
+</Steps>
+
+<Aside type="note" title="Brand colors">
+  Embedded forms and widgets use the colors set in [Branding](/docs/en/booking-form/04-branding).
+</Aside>
+
+## Test the published page
+
+Before sharing the page with customers, check that:
+
+- The booking form, tours listing, or slider appears on the published page.
+- The display works on a phone as well as a desktop.
+- For a tours listing, sorting and filters work.
+- **Book Now** opens the tour booking flow, where applicable.
+- You can complete the booking steps and reach the payment stage.
+
+If you update a tour in TransferVista, the embedded tour display updates without needing a new embed code.
+
+## Related pages
+
+- [Booking Form Overview](/docs/en/booking-form/01-overview)
+- [Tours Configuration](/docs/en/booking-form/05-tours-configuration)
+- [Branding](/docs/en/booking-form/04-branding)
+- [Business Settings](/docs/en/start-here/05-business-settings)

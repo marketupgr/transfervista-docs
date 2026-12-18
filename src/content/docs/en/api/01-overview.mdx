@@ -1,0 +1,176 @@
+---
+title: JSON API Overview
+description: Use the TransferVista JSON API to connect external applications, integrations, and AI agents to your account and organization data.
+---
+
+import { Aside, CardGrid, LinkButton, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+The TransferVista JSON API lets you work with account and organization data from external integrations, custom apps, automation, and AI agents. Each API has interactive Swagger UI documentation: use it to explore full request and response schemas and try requests.
+
+## Two APIs
+
+The API is split into account-level features and organization-level features. Choose the API that matches the data you need.
+
+<Tabs>
+  <TabItem label="Base API">
+    **Base URL:** `https://reserve-transfer.com/api/json`
+
+    **Scope:** Account and user operations, including sign-in, magic links, current user, logout, and device registration.
+
+    <LinkButton href="https://reserve-transfer.com/api/json/swaggerui#/">Open Base API in Swagger UI</LinkButton>
+
+    ![Base API Swagger UI](../../../../assets/screenshots/api-swagger-base.png)
+  </TabItem>
+  <TabItem label="Organization API">
+    **Base URL pattern:** `https://<your-subdomain>.reserve-transfer.com/api/json`  
+    **Example:** `https://demo-org.reserve-transfer.com/api/json`
+
+    **Scope:** Bookings, quotes, tours, vehicles, extras, voucher documents, location pings, and reporting stats for one organization.
+
+    Replace the example subdomain with your organization's subdomain when making requests.
+
+    <LinkButton href="https://demo-org.reserve-transfer.com/api/json/swaggerui#/">Open example Organization API in Swagger UI</LinkButton>
+
+    ![Organization API Swagger UI](../../../../assets/screenshots/api-swagger-org.png)
+  </TabItem>
+</Tabs>
+
+## Authentication
+
+Both APIs use a bearer JWT (JSON Web Token). First obtain a token through the Base API, then send it with your requests.
+
+<Steps>
+
+1. Sign in using a Base API login endpoint, either with your password or a magic link, to obtain your JWT.
+
+2. Send the token in the `Authorization` header on API requests:
+
+   ```bash
+   -H "Authorization: Bearer $TOKEN"
+   ```
+
+3. To try requests interactively, click **Authorize** in Swagger UI and paste in your token.
+
+4. For Organization API requests, use the subdomain for the organization whose data you need.
+
+</Steps>
+
+<Aside type="caution" title="Keep your token secure">
+Treat your token like a password: keep it secret and do not include it in public code or shared logs. Test write operations carefully, especially when working with live organization data.
+</Aside>
+
+## How requests and responses look
+
+The API follows JSON:API 1.0 conventions and uses the `application/vnd.api+json` media type. Send that value as `Content-Type` when your request has a body, and as `Accept` when requesting a response.
+
+Request bodies use a `data` envelope. The resource type and attributes depend on the endpoint:
+
+```json
+{
+  "data": {
+    "type": "quote",
+    "attributes": {
+      "origin": "Athens International Airport",
+      "destination": "Syntagma Square, Athens",
+      "pickup_date": "2026-05-20",
+      "pickup_time": "10:00"
+    }
+  }
+}
+```
+
+A response can contain `data`, optional `included` related resources, and optional `meta` information:
+
+```json
+{
+  "jsonapi": {
+    "version": "1.0"
+  },
+  "data": {
+    "type": "booking",
+    "id": "1042",
+    "attributes": {
+      "reference_no": "TRF-1042",
+      "status": "accepted",
+      "pickup_at": "2026-05-20T10:00:00Z"
+    }
+  },
+  "included": [],
+  "meta": {}
+}
+```
+
+Errors are returned in an `errors` array. The values below are illustrative; check the endpoint documentation for the relevant details.
+
+```json
+{
+  "jsonapi": {
+    "version": "1.0"
+  },
+  "errors": [
+    {
+      "status": "400",
+      "title": "Bad Request",
+      "detail": "The request could not be processed.",
+      "code": "example_code"
+    }
+  ]
+}
+```
+
+### Common query parameters
+
+- `include=...` — ask for related resources alongside the requested data.
+- `fields[resource]=...` — choose which fields to return for a resource (a sparse fieldset).
+- `filter[field][operator]=...` — filter results by a field and supported operator.
+- `sort=...` — set the sort order.
+- `page[limit]` and `page[offset]` — request a page by its size and offset. Depending on the endpoint, pagination can also use `page[after]` or `page[before]`; `page[count]=true` requests a count.
+
+For example, request the first 10 bookings with selected fields:
+
+```bash
+curl "https://demo-org.reserve-transfer.com/api/json/bookings?page[limit]=10&fields[booking]=id,reference_no,status,pickup_at" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Accept: application/vnd.api+json"
+```
+
+## Quick start
+
+<Steps>
+
+1. Sign in through the Base API to get a JWT.
+
+2. Find your organization's subdomain and use it in the Organization API URL.
+
+3. Open that organization's Swagger UI, click **Authorize**, and paste in your token.
+
+4. Try a read request such as `GET /bookings` or `GET /vehicles`.
+
+5. Continue with the [Organization API guide](/docs/en/api/03-organization-api) for endpoint details.
+
+</Steps>
+
+## Related pages
+
+<CardGrid>
+  <LinkCard
+    title="Base API"
+    href="/docs/en/api/02-base-api"
+    description="Explore account and user operations."
+  />
+  <LinkCard
+    title="Organization API"
+    href="/docs/en/api/03-organization-api"
+    description="Explore data and operations for one organization."
+  />
+  <LinkCard
+    title="Bookings Overview"
+    href="/docs/en/bookings/01-overview"
+    description="Learn how bookings are organized in TransferVista."
+  />
+  <LinkCard
+    title="Status Workflow"
+    href="/docs/en/bookings/04-status-workflow"
+    description="Understand booking status changes."
+  />
+</CardGrid>

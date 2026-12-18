@@ -1,0 +1,77 @@
+---
+title: Troubleshooting & FAQ
+description: Quick fixes for common booking, pricing, payment, team, and email questions.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+If something does not look right, start with the question that matches what you see. These checks cover the most common setup issues and show you where to make a change.
+
+<Tabs>
+  <TabItem label="Booking form">
+
+### Why does the address search say “No results found”?
+
+The address may be outside the places you serve. In **Business > Availability > Zones**, check that your service-area boundary includes the pickup or destination. Make sure it covers places such as airports, ports, hotels, and nearby towns.
+
+Also check the zone type: a **Cross Zone Only** area requires the trip to go between that area and another one. It does not allow both ends of a trip to be inside the same area.
+
+See [Service Areas](/docs/en/services/04-service-areas).
+
+### Why does the form say the service is unavailable?
+
+Check both **where** and **when** the trip is being requested:
+
+1. In **Business > Availability > Zones**, confirm that both locations are within your service area and that the zone type allows that trip.
+2. In **Business > Availability > Availability**, review your availability rules and closed hours for the requested day and pickup time.
+3. Check **Exceptions** for a blocked date or date range that includes the requested pickup.
+
+See [Service Areas](/docs/en/services/04-service-areas) and [Availability Rules & Dates](/docs/en/services/07-availability-rules).
+
+<Aside type="tip" title="Try the booking form yourself">
+  Click **Booking Form** near the top-right of your dashboard to open your customer-facing form. You can also open your form address directly; it follows the pattern `https://your-subdomain.reserve-transfer.com`, with your own subdomain in place of `your-subdomain`. Try a pickup, destination, date, and time you expect to accept.
+</Aside>
+
+For more on the form, see [Booking Form Overview](/docs/en/booking-form/01-overview) and [Quick Start](/docs/en/start-here/02-quick-start).
+
+  </TabItem>
+  <TabItem label="Prices & vehicles">
+
+### Why does the price show €0.00?
+
+Check that a price rule matches the trip the customer entered:
+
+1. In **Price Lists**, check that the rule applies to the selected vehicle and that its time range includes the pickup time.
+2. For distance-based prices, make sure the trip distance fits within a configured KM range and that the rate or flat amount is set as intended.
+3. For route-based prices, confirm that the rule uses the correct pickup and destination pricing areas.
+4. Confirm the vehicle is set up and has a matching price rule.
+
+Your service area controls where you accept trips; it does not set the fare. Make sure the trip is within your [Service Areas](/docs/en/services/04-service-areas), then check its pricing rule in [Price Lists](/docs/en/services/05-price-lists). For route-based rules, see [Pricing Areas](/docs/en/services/03-pricing-areas); for vehicle setup, see [Vehicles](/docs/en/services/01-vehicles).
+
+  </TabItem>
+  <TabItem label="Payments & team">
+
+### Why can’t I turn on online payments?
+
+Online payments and deposits require a connected Stripe account. Connect Stripe in **Settings > Integrations**, then go to **Settings > Bookings > Payment Methods** and enable **Enable payment online** (or the deposit option you want).
+
+See [Payments](/docs/en/bookings/06-payments) and [Integrations](/docs/en/communications/03-integrations).
+
+### Why can’t a driver see the booking price or commission?
+
+An administrator can control this in **Team > Permissions**. Turn on the options that allow drivers to see the total booking price and/or their commission, then save your changes.
+
+See [Permissions](/docs/en/team/03-permissions).
+
+  </TabItem>
+  <TabItem label="Emails">
+
+### Why isn’t an email arriving?
+
+1. In [Email Templates](/docs/en/communications/01-email-templates), check that the relevant notification is enabled for the right recipient type, such as a customer, manager, or driver.
+2. Open [Email History](/docs/en/communications/02-email-history) and find the message. Check its status, recipient, and time. Open the entry to preview the message that was generated.
+
+Email History can show whether a message was marked as sent or failed; use that status to help narrow down what happened.
+
+  </TabItem>
+</Tabs>

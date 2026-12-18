@@ -1,0 +1,52 @@
+---
+title: Driver App Overview
+description: Learn what drivers can see and update in the TransferVista driver app.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+This page explains how drivers use TransferVista to check their assignments and update booking status. Drivers log in with their own account and use the mobile-friendly dashboard rather than the full admin panel.
+
+## What drivers see on the Dashboard
+
+After logging in, a driver lands on the **Dashboard**, which has an **Assignments** section:
+
+- **Transfers** lists current and upcoming transfers assigned to that driver. Each entry shows the booking reference, status, customer name, pickup location, and pickup date and time. A flight number appears when one has been provided.
+- **Tours** shows the driver's tour assignments, if they have any, along with period statistics.
+- **Previous Assignments** lists completed transfers for reference.
+
+Drivers can tap or click an assignment to open its details. They can mark a transfer **Picked up** when they collect the customer, then **Completed** when the journey ends.
+
+<Aside type="note" title="Designed for mobile">
+The driver interface works on phones and tablets. Drivers can view assignments, open details, use **Navigate** for directions, and update status from their device.
+</Aside>
+
+![Driver assignments view — list of transfers assigned to the driver](../../../../assets/screenshots/assignments.png)
+
+## Driver access and permissions
+
+Driver access depends on your permission settings. For example, permissions control whether drivers can see prices or commission. Drivers work with their own assignments; they do not have access to settings, the catalog, billing, or other users' bookings.
+
+<Aside type="tip" title="Check permissions">
+Review [Permissions](/docs/en/team/03-permissions) to control what drivers can see, such as prices and commission.
+</Aside>
+
+## Related pages
+
+<CardGrid>
+  <Card title="Viewing Assignments" href="/docs/en/team/05-driver-assignments">
+    How drivers find and open their assigned bookings.
+  </Card>
+  <Card title="Managing Bookings" href="/docs/en/team/06-driver-managing-bookings">
+    How drivers update booking status.
+  </Card>
+  <Card title="Permissions" href="/docs/en/team/03-permissions">
+    Choose what team members, including drivers, can access.
+  </Card>
+  <Card title="Team Members & Roles" href="/docs/en/team/01-members">
+    Learn about team accounts and roles.
+  </Card>
+  <Card title="Drivers & Operators" href="/docs/en/team/02-operators">
+    Learn how drivers and operators work in TransferVista.
+  </Card>
+</CardGrid>

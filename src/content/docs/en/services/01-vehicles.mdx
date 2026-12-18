@@ -1,0 +1,96 @@
+---
+title: Vehicles
+description: Add and manage the vehicle options customers can book, including their images and passenger and luggage limits.
+sidebar:
+    badge:
+        text: Required Setup
+        variant: caution
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Vehicles are the types of transport you offer, such as a sedan or minivan. Customers choose from the vehicles that fit their group and luggage, and each vehicle needs matching prices before it can appear on the booking form.
+
+You need at least one vehicle to accept bookings.
+
+![Vehicle list showing vehicle names, images, capacities, and row actions](../../../../assets/screenshots/vehicles.png)
+
+## Add a vehicle
+
+<Steps>
+
+1. In the sidebar, open **Catalog > Vehicles**.
+
+2. Select **New Vehicle**.
+
+3. Enter a clear title and set the passenger and luggage capacities. You can also add a photo and customer-facing description.
+
+   ![Vehicle form with title, image upload, and description fields](../../../../assets/screenshots/quick-start/new-vehicle.png)
+
+4. Select **Save**. The vehicle is added to your list.
+
+</Steps>
+
+## Vehicle details
+
+| Field | What to enter |
+|---|---|
+| **Title** | The vehicle name customers will recognize, such as “Standard Sedan” or “Minivan.” |
+| **Image** | Optional photo of the vehicle. Drag and drop a file or select one to browse. The maximum file size is 8 MB. |
+| **Description** | Optional information shown to customers. The editor supports rich text, and the description can be up to 2,000 characters. |
+| **Passenger capacity** | The maximum number of passengers the vehicle can carry. A vehicle over this limit won’t be available for that group. |
+| **Luggage capacity** | The maximum number of luggage pieces the vehicle can carry. A vehicle over this limit won’t be available for the customer’s luggage. |
+
+<Aside type="tip" title="Example: Standard Sedan">
+Set a **Standard Sedan** to **4 passengers** and **2 luggage pieces** if that is what it can comfortably carry. A request for 3 passengers with 2 bags fits; a request for 3 passengers with 3 bags does not.
+</Aside>
+
+## Edit or delete a vehicle
+
+<Steps>
+
+1. Open **Catalog > Vehicles** and find the vehicle in the list.
+
+2. Select the three-dot actions menu at the end of its row.
+
+3. To update the vehicle, choose **Edit**, change its details, and save.
+
+4. To remove it, choose **Delete** and follow any confirmation prompt.
+
+</Steps>
+
+<Aside type="caution" title="Before deleting">
+Check whether the vehicle is used in your [Price Lists](/docs/en/services/05-price-lists). Update any affected pricing rules so your other vehicles remain correctly priced.
+</Aside>
+
+## Help customers choose
+
+- Set capacities for a comfortable trip with luggage, not just the number of seats.
+- Use a clear, consistent photo so customers can recognize the vehicle.
+- Choose descriptive names such as **Standard Sedan** or **Luxury Van**, rather than internal labels like “Car 1.”
+- Keep the title, image, and description consistent so customers know what they are booking.
+
+The vehicle’s title and any image or description you provide help customers identify their choice. Capacity limits also affect which vehicles they can select. A vehicle appears as an option only when a [Price List](/docs/en/services/05-price-lists) has a rule matching the customer’s route and pickup time, including the distance range when you use distance-based pricing.
+
+<CardGrid>
+  <LinkCard
+    title="Price Lists"
+    description="Set prices for each vehicle and the routes and times you serve."
+    href="/docs/en/services/05-price-lists"
+  />
+  <LinkCard
+    title="Booking Form Overview"
+    description="See how customers use your booking form."
+    href="/docs/en/booking-form/01-overview"
+  />
+  <LinkCard
+    title="Extras"
+    description="Offer optional add-ons alongside your transfer services."
+    href="/docs/en/services/02-extras"
+  />
+  <LinkCard
+    title="Service Areas"
+    description="Set where customers can book your services."
+    href="/docs/en/services/04-service-areas"
+  />
+</CardGrid>

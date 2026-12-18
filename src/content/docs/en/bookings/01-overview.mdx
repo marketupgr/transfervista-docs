@@ -1,87 +1,167 @@
 ---
 title: Bookings Overview
-description: View and manage your bookings list with filtering and search
-prev: false
+description: View, filter, and manage all your transfer and tour bookings from one central screen.
 sidebar:
   label: Overview
 ---
 
-import { Badge } from '@astrojs/starlight/components';
+import { Aside, Badge, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
-![Bookings Overview](../../../../assets/screenshots/bookings-overview.png)
+Use **Bookings** to keep track of transfer and tour reservations in one place. You can check trip details, find bookings with filters, assign operators, review balances, and add bookings taken outside your website.
 
-## Introduction
+Open **Bookings** from the **Operations** section of the sidebar.
 
-The Bookings page is your central hub for managing all your bookings. From here, you can view, filter,
-sort, and take action on bookings.
+![The Bookings page showing the Transfers, Tours, and Calendar tabs, status filter buttons, and the bookings table](../../../../assets/screenshots/bookings-overview.png)
 
-To access the Bookings page, click **Bookings** in the sidebar under the Operations section.
+## Choose a view
 
-## Tabs
+The tabs at the top of the page let you switch between lists and the calendar:
 
-The Bookings page has three main tabs:
+<Tabs>
+  <TabItem label="Transfers">
+    View and manage your transfer bookings in a table. The number badge shows your active transfers: bookings that are not **Completed** or **Cancelled**.
+  </TabItem>
+  <TabItem label="Tours">
+    View and manage your tour bookings in a table. <Badge text="Add-on" variant="tip" />
+  </TabItem>
+  <TabItem label="Calendar View">
+    See bookings arranged by date and time. Use this view to check a day's schedule or spot busy periods.
 
-| Tab | Description |
-|-----|-------------|
-| **Transfers** | View and manage transfer bookings |
-| **Tours** <Badge text="Add-on" variant="tip" /> | View and manage tour bookings |
-| **Calendar** | Visual calendar view of all bookings by date and time |
+    See [Calendar View](/docs/en/bookings/03-calendar) for details.
+  </TabItem>
+</Tabs>
 
-A badge on the Transfers tab shows the count of active (non-completed, non-cancelled) bookings.
+## Read the bookings table
 
-## Bookings Table
+The **Transfers** and **Tours** tabs show bookings in a table. These columns help you review each reservation:
 
-The bookings table displays all bookings in a table format. Some important columns are:
+| Column | What it shows |
+|--------|---------------|
+| **Ref.** | The unique booking reference number. |
+| **Status** | The booking's current stage, such as **Accepted** or **Assigned**. |
+| **Booked at** | The date and time the booking was created. |
+| **Pickup at** | The scheduled pickup date and time. |
+| **Customer** | The customer's email address. |
+| **Operator** | The assigned driver or operator, or an **Assign** button if nobody is assigned yet. See [Assigning Operators](/docs/en/bookings/05-assigning-operators). |
+| **Flight** | The customer's flight number and flight-tracking information. |
+| **Ferry** | Ferry details, when applicable. |
+| **Pay on Arrival** | Any remaining balance to collect from the customer in person. |
+| **Total** | The full price of the booking. |
+| **Origin** | Where the booking came from (such as your **Website** or a partner's name). |
 
-| Column | Description |
-|--------|-------------|
-| **Ref.** | The booking reference number |
-| **Status** | Current booking status |
-| **Booked at** | Date and time when the booking was created |
-| **Pickup at** | Scheduled pickup date and time |
-| **Customer** | Customer email address |
-| **Operator** | Assigned driver/operator, or an **Assign** button if unassigned |
-| **Flight** | Flight number (with integrated flight tracking) |
-| **Ferry** | Ferry details (when applicable) |
-| **Pay on Arrival** | Amount to be collected from the customer |
-| **Total** | Total booking amount |
-| **Origin** | Where the booking came from (Website, Partner name, etc.) |
+For the full information available on an individual reservation, see [Booking Details](/docs/en/bookings/02-booking-details).
 
-## Status Filters
+## Filter bookings
 
-Use the status filter buttons to quickly filter bookings by their current status:
+### Filter by status
 
-| Status | Description |
-|--------|-------------|
-| **All** | Show all bookings regardless of status |
-| **Accepted** | Bookings that have been received but not yet assigned to a driver |
-| **Assigned** | Bookings with an assigned driver, awaiting pickup |
-| **Picked up** | Transfers currently in progress (customer has been collected) |
-| **Completed** | Successfully completed transfers |
-| **Cancelled** | Cancelled bookings |
+Use the status buttons above the table to focus on bookings at a particular stage:
 
-## Advanced Filters
+| Status | What it includes |
+|--------|------------------|
+| **All** | Every booking, regardless of status. |
+| **Accepted** | Bookings you have received that do not yet have a driver assigned. |
+| **Assigned** | Bookings with an assigned driver, waiting for pickup. |
+| **Picked up** | Transfers currently underway after the customer has been collected. |
+| **Completed** | Finished transfers. |
+| **Cancelled** | Cancelled bookings. |
 
-For more detailed filtering, click the **Filters** button in the toolbar. You can add multiple filter conditions.
-Click **+ Add filter** to add filter conditions, then click **Apply filters** to update the table.
+<Aside type="tip" title="Follow a booking through its stages">
+  See [Status Workflow](/docs/en/bookings/04-status-workflow) to learn how a booking moves from **Accepted** through to **Completed**.
+</Aside>
 
-## Column Visibility
+### Use advanced filters
 
-Click the **Toggle columns** button to show or hide specific columns. This is useful for focusing on the information most relevant to your workflow.
+Combine filter rules to narrow the list beyond status:
 
-All columns are shown by default. Click a column name to toggle its visibility.
+<Steps>
 
-## Bulk Actions
+1. Click **Filters** in the toolbar above the table.
+2. Click **+ Add filter** and choose a condition. Repeat to combine conditions.
+3. Click **Apply filters** to update the table.
 
-Select multiple bookings using the checkboxes, then use the **Actions** dropdown to perform bulk operations on selected bookings.
+</Steps>
 
-## Creating New Bookings
+## Customize the table and update bookings in bulk
 
-Click the **New Transfer** button in the top-right corner to manually create a new transfer booking. For tours, switch to the Tours tab and click **New Tour**.
+### Show or hide columns
+
+Hide columns you do not need to keep the table focused. All columns are visible by default.
+
+<Steps>
+
+1. Click **Toggle columns** in the toolbar.
+2. Click a column name to show or hide it.
+
+</Steps>
+
+### Run a bulk action
+
+Select the bookings you want to update, then choose an operation from **Actions**.
+
+<Steps>
+
+1. Tick the checkbox next to each booking you want to include.
+2. Open **Actions** and choose a bulk operation for the selected bookings.
+
+</Steps>
+
+<Aside type="note">
+  Check your selection before applying an action so you update only the bookings you intend to.
+</Aside>
+
+## Add a booking manually
+
+If a customer books by phone or another channel, add the reservation from the **Bookings** page:
+
+<Steps>
+
+1. For a transfer, click **New Transfer** in the top-right corner.
+2. For a tour, open the **Tours** tab and click **New Tour**.
+
+</Steps>
 
 ## Related Pages
 
-- [Assigning Operators](/docs/en/bookings/03-assigning-operators) - Learn about driver assignment
-- [Calendar View](/docs/en/bookings/05-calendar) - Navigate bookings visually
-- [Status Workflow](/docs/en/bookings/06-status-workflow) - Understand booking lifecycle
-- [Payments](/docs/en/bookings/04-payments) - Payment methods, deposits, and tracking
+<CardGrid>
+  <LinkCard
+    title="Booking Details"
+    description="Review and manage the trip, customer, and payment details for one booking."
+    href="/docs/en/bookings/02-booking-details"
+  />
+  <LinkCard
+    title="Assigning Operators"
+    description="Assign a driver or operator to a booking."
+    href="/docs/en/bookings/05-assigning-operators"
+  />
+  <LinkCard
+    title="Calendar View"
+    description="See your bookings arranged by date and time."
+    href="/docs/en/bookings/03-calendar"
+  />
+  <LinkCard
+    title="Status Workflow"
+    description="Understand the stages a booking moves through."
+    href="/docs/en/bookings/04-status-workflow"
+  />
+  <LinkCard
+    title="Payments"
+    description="Learn about payment methods, deposits, and balances due on arrival."
+    href="/docs/en/bookings/06-payments"
+  />
+  <LinkCard
+    title="Booking Settings"
+    description="Configure booking-related options for your business."
+    href="/docs/en/bookings/08-booking-settings"
+  />
+  <LinkCard
+    title="Vouchers"
+    description="Generate and customize booking vouchers."
+    href="/docs/en/bookings/07-vouchers"
+  />
+  <LinkCard
+    title="Driver App Overview"
+    description="See how drivers use the app to view their assigned work."
+    href="/docs/en/team/04-driver-app-overview"
+  />
+</CardGrid>
